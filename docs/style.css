@@ -353,3 +353,65 @@ tr:last-child td {
 }
 
 .partner-grid img.svg-logo { height: 56px; max-width: 200px; }
+
+/* ============ METHODS ============ */
+.method-group {
+  max-width: var(--content-width, 760px);
+  margin: 40px auto 0;
+  text-align: left;
+  --group-colour: var(--accent);
+}
+
+.method-classical { --group-colour: #8a8f98; }
+.method-pointwise { --group-colour: var(--accent); }
+.method-global    { --group-colour: #3f7fd9; }
+
+.section .method-group h3 {
+  text-align: left;
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.method-group h3::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--group-colour);
+}
+
+.section .method-intro {
+  color: var(--ink-soft);
+  margin: 0 0 18px;
+  max-width: none;
+}
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.method-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--group-colour);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+.method-card h4 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.section .method-card p {
+  margin: 0;
+  max-width: none;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}

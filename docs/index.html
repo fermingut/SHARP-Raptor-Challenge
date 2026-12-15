@@ -125,12 +125,76 @@
 
     <section id="methods" class="section">
       <h2>Methods</h2>
-      <p class="placeholder">
-        We are currently documenting our baseline architectures, including Multi-Layer Perceptrons (MLPs), Kolmogorov-Arnold Networks (KANs), and diffusion-based models. 
+      <p>
+        We provide ten baseline regressors, grouped in three families. All of them learn from the 180 flight conditions of the training set; the 44 validation conditions are used to select their hyperparameters, and the 56 test conditions are kept for the final evaluation. The neural networks are trained with several random seeds, while the classical methods are deterministic. Full details are given in the paper.
       </p>
-      <p class="placeholder">
-        Complete methodology documentation, modeling code, and training pipelines will be available soon.
-      </p>
+
+      <div class="method-group method-classical">
+        <h3>Classical baselines</h3>
+        <p class="method-intro">
+          Interpolation in the plane of flight conditions, which predicts the whole C<sub>p</sub> distribution of a condition at once from the training distributions. No iterative training is involved. The Mach number is given more weight than the angle of attack in the distances between conditions.
+        </p>
+        <div class="method-grid">
+          <article class="method-card">
+            <h4>Linear interpolation</h4>
+            <p>Delaunay triangulation of the training conditions; the prediction combines the distributions at the three vertices of the enclosing triangle with barycentric weights.</p>
+          </article>
+          <article class="method-card">
+            <h4>k-nearest neighbours</h4>
+            <p>Inverse-distance weighted mean of the distributions of the <em>k</em> nearest training conditions.</p>
+          </article>
+          <article class="method-card">
+            <h4>Radial basis functions (RBF)</h4>
+            <p>Weighted sum of radial functions of the distances to the training conditions plus a low-degree polynomial, fitted to reproduce the training distributions exactly or with smoothing.</p>
+          </article>
+          <article class="method-card">
+            <h4>POD+RBF</h4>
+            <p>The training distributions are compressed into a few proper orthogonal decomposition (POD) modes, and the modal coefficients are interpolated with RBF.</p>
+          </article>
+          <article class="method-card">
+            <h4>Isomap+RBF</h4>
+            <p>Isomap embeds the distributions in a low-dimensional nonlinear manifold; RBF interpolation maps the flight condition to the embedding and the embedding back to the distribution.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="method-group method-pointwise">
+        <h3>Pointwise models</h3>
+        <p class="method-intro">
+          Neural networks that predict the pressure coefficient at a single surface point from its coordinates and the flight condition, (<em>x</em>, <em>z</em>, M, &alpha;) &rarr; C<sub>p</sub>. The full distribution is obtained by querying every point of the airfoil.
+        </p>
+        <div class="method-grid">
+          <article class="method-card">
+            <h4>Multilayer perceptron (MLP)</h4>
+            <p>Fully connected feed-forward network with ELU activations, trained with AdamW to minimize the mean squared error.</p>
+          </article>
+          <article class="method-card">
+            <h4>Gradient-enhanced MLP (MLPG)</h4>
+            <p>The same network trained with a gradient-weighted loss that penalizes errors more at points where the predicted C<sub>p</sub> changes quickly along the surface, such as the leading edge and shocks.</p>
+          </article>
+          <article class="method-card">
+            <h4>Kolmogorov-Arnold network (KAN)</h4>
+            <p>Inspired by the Kolmogorov-Arnold representation theorem: the fixed activations and linear weights of the MLP are replaced by learnable univariate functions on the edges of the network.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="method-group method-global">
+        <h3>Global models</h3>
+        <p class="method-intro">
+          Neural networks that predict the complete C<sub>p</sub> distribution of a flight condition at once, so they can exploit the relation between neighbouring points of the surface.
+        </p>
+        <div class="method-grid">
+          <article class="method-card">
+            <h4>Diffusion transformer (DiT)</h4>
+            <p>Generative model trained by flow matching: a transformer conditioned on (M, &alpha;) learns to transform random noise into the pressure distribution by integrating an ordinary differential equation.</p>
+          </article>
+          <article class="method-card">
+            <h4>Graph U-Net (GUNET)</h4>
+            <p>Encoder-decoder graph neural network on the ring of surface points: graph convolutions and self-attention at several coarsening levels, with skip connections between encoder and decoder.</p>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section id="results" class="section section-alt">
