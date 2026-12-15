@@ -311,3 +311,45 @@ tr:last-child td {
   .hero { padding: 48px 16px 36px; }
   .section { padding: 40px 16px; }
 }
+/* ============ COLLABORATORS, TIFON PARTNERS AND FUNDING ============ */
+.collab-label {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.7rem;
+  color: #9a9da6;
+  margin: -12px 0 16px;
+}
+
+.partner-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 28px 44px;
+  max-width: 760px;
+  margin: 0 auto 32px;
+}
+
+.partner-grid img {
+  max-height: 56px;
+  max-width: 150px;
+  width: auto;
+  height: auto;
+  opacity: 0.9;
+  transition: opacity 0.15s ease;
+}
+
+.partner-grid img:hover { opacity: 1; }
+
+.funding-logo {
+  max-width: 760px;
+  margin: 8px auto 40px;
+}
+
+.funding-logo img {
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+}
+
+.partner-grid img.svg-logo { height: 56px; max-width: 200px; }

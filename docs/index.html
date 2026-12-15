@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The SHARP-Raptor Challenge: Surface Pressure Prediction on an F-22 Airfoil Section</title>
-  <meta name="description" content="A high-speed machine learning benchmark for surface pressure prediction on a transonic F-22 airfoil section.">
+  <!-- BEGIN paper:head-title -->
+  <title>The SHARP-Raptor Database: A Supersonic Machine Learning Benchmark for Airfoil Surface Pressure Prediction and Related Regression Challenge</title>
+  <!-- END paper:head-title -->
+  <meta name="description" content="A supersonic machine learning benchmark for airfoil surface pressure prediction across subsonic, transonic and supersonic regimes, with an associated regression challenge.">
 
   <link rel="stylesheet" href="style.css">
 </head>
@@ -13,23 +15,28 @@
   <header class="hero">
     <div class="hero-inner">
       <p class="kicker">Benchmark &amp; Challenge</p>
-      <h1>The SHARP&#8209;Raptor Challenge</h1>
-      <p class="subtitle">A High-Speed Machine Learning Benchmark for Surface Pressure Prediction on an F&#8209;22 Airfoil Section</p>
+      <!-- BEGIN paper:title -->
+      <h1>The SHARP&#8209;Raptor Database</h1>
+      <p class="subtitle">A Supersonic Machine Learning Benchmark for Airfoil Surface Pressure Prediction and Related Regression Challenge</p>
+      <!-- END paper:title -->
 
+      <!-- BEGIN paper:authors -->
       <p class="authors">
-        Miguel Jaraiz<sup>1</sup>, 
-        David Ramos<sup>1</sup>, 
-        Fermín Gutiérrez<sup>1</sup>, 
-        Gonzalo Rubio<sup>1,3</sup>, 
-        Lucas Lacasa<sup>2</sup>, 
-        Eusebio Valero<sup>1,3</sup>
+        Miguel Jaraiz<sup>1</sup>,
+        David Ramos<sup>1</sup>,
+        Fermín Gutiérrez<sup>1</sup>,
+        Miguel Sánchez-Domínguez<sup>1</sup>,
+        Lucas Lacasa<sup>2</sup>,
+        Eusebio Valero<sup>1,3</sup>,
+        Gonzalo Rubio<sup>1,3</sup>
       </p>
 
       <div class="affiliations">
-        <p><sup>1</sup> ETSIAE-UPM &middot; School of Aeronautics, Universidad Politécnica de Madrid</p>
-        <p><sup>2</sup> Institute for Cross-Disciplinary Physics and Complex Systems (IFISC, CSIC-UIB)</p>
-        <p><sup>3</sup> Center for Computational Simulation, Universidad Politécnica de Madrid</p>
+        <p><sup>1</sup> ETSIAE-UPM-School of Aeronautics, Universidad Politécnica de Madrid, Plaza Cardenal Cisneros 3, E-28040 Madrid, Spain</p>
+        <p><sup>2</sup> Institute for Cross-Disciplinary Physics and Complex Systems (IFISC, CSIC-UIB), 07122 Palma de Mallorca (Spain)</p>
+        <p><sup>3</sup> Center for Computational Simulation, Universidad Politécnica de Madrid, Campus de Montegancedo, Boadilla del Monte, 28660 Madrid, Spain</p>
       </div>
+      <!-- END paper:authors -->
 
       <div class="logos">
         <a href="https://www.upm.es/" target="_blank" rel="noopener">
@@ -46,6 +53,19 @@
         </a>
         <a href="https://www.uib.es/" target="_blank" rel="noopener">
           <img src="src/images/uib.png" alt="Universitat de les Illes Balears">
+        </a>
+      </div>
+
+      <p class="collab-label">In collaboration with</p>
+      <div class="logos">
+        <a href="https://www.bsc.es/" target="_blank" rel="noopener">
+          <img src="src/images/hero/bsc_white.png" alt="Barcelona Supercomputing Center">
+        </a>
+        <a href="https://www.inta.es/" target="_blank" rel="noopener">
+          <img src="src/images/hero/inta_white.png" alt="Instituto Nacional de Técnica Aeroespacial">
+        </a>
+        <a href="https://www.airbus.com/" target="_blank" rel="noopener">
+          <img src="src/images/hero/airbus_white.png" alt="Airbus">
         </a>
       </div>
 
@@ -78,7 +98,7 @@
         Typically, C<sub>p</sub> curves are obtained by running expensive Reynolds-Averaged Navier-Stokes (RANS) CFD simulations. Since each simulation can take from several minutes to hours, exploring the vast multi-dimensional operating space during early-stage aircraft design is computationally prohibitive.
       </p>
       <p>
-        <strong>The SHARP-Raptor Challenge</strong> addresses this bottleneck as a high-speed machine learning benchmark for surrogate modeling. Given only two inputs—the freestream <strong>Mach number</strong> and the <strong>angle of attack (&alpha;)</strong>—your task is to build a model capable of accurately predicting the complete C<sub>p</sub> distribution across 13,862 physical points of an F-22 fighter airfoil section. 
+        <strong>The SHARP-Raptor Database</strong> and its associated regression challenge address this bottleneck as a supersonic machine learning benchmark for surrogate modeling. Given only two inputs—the freestream <strong>Mach number</strong> and the <strong>angle of attack (&alpha;)</strong>—your task is to build a model capable of accurately predicting the complete C<sub>p</sub> distribution across 13,862 physical points of an F-22 fighter airfoil section. 
       </p>
       <p>
         By substituting expensive physics solvers with instantaneous ML inference, this challenge aims to evaluate the limits of ML models in learning and generalization across highly non-linear subsonic, transonic, and supersonic flow regimes.
@@ -125,8 +145,8 @@
       <div class="code-block">
         <button class="copy-btn" onclick="copyBibtex('bibtex-content', this)">Copy</button>
         <pre id="bibtex-content">@misc{sharpraptor2026,
-      title={The SHARP-Raptor Challenge: A High-Speed Machine Learning Benchmark for Surface Pressure Prediction on an F-22 Airfoil Section},
-      author={Jaraiz, Miguel and Ramos, David and Guti{\'e}rrez, Ferm{\'\i}n and Rubio, Gonzalo and Lacasa, Lucas and Valero, Eusebio},
+      title={The SHARP-Raptor Database: A Supersonic Machine Learning Benchmark for Airfoil Surface Pressure Prediction and Related Regression Challenge},
+      author={Jaraiz, Miguel and Ramos, David and Guti{\'e}rrez, Ferm{\'\i}n and S{\'a}nchez-Dom{\'\i}nguez, Miguel and Lacasa, Lucas and Valero, Eusebio and Rubio, Gonzalo},
       year={2026},
       eprint={coming soon},
       archivePrefix={arXiv},
@@ -150,28 +170,59 @@
     </section>
 
 
-    <section id="acknowledgements" class="section section-alt">
-      <h2>Acknowledgements</h2>
-      <p class="placeholder" style="margin-bottom: 32px;">
-        This work was supported by the following institutions and funding programs.
+    <section id="tifon" class="section section-alt">
+      <h2>The TIFON Project</h2>
+      <p>
+        This work has been carried out within the framework of <strong>TIFON</strong> (<em>Tecnologías Inteligentes para la Fabricación, el diseño y las Operaciones en entornos iNdustriales</em> &mdash; Smart Technologies for Manufacturing, Design and Operations in Industrial Environments), a collaborative research project running from January 2024 to December 2026 that investigates artificial intelligence technologies to optimise design and manufacturing processes in industry. The TIFON consortium brings together the following companies and research organisations.
       </p>
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 40px;">
-        <a href="https://commission.europa.eu/index_en" target="_blank">
-          <img src="./src/images/ec-logo-horiz_en.png" alt="European Commission" style="height: 60px; width: auto; opacity: 0.85; transition: opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85" />
-        </a>
-        <a href="https://www.aei.gob.es/" target="_blank">
-          <img src="./src/images/MICIU+AEI.svg" alt="MICIU e AEI" style="height: 60px; width: auto; opacity: 0.85; transition: opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85" />
-        </a>
-        <a href="https://erc.europa.eu/homepage" target="_blank">
-          <img src="./src/images/ERC_logo.png" alt="European Research Council" style="height: 60px; width: auto; opacity: 0.85; transition: opacity .2s;" onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0.85" />
-        </a>
+      <p>
+        More information about the project is available on the <a href="https://www.research.airbus.com/en/industrialisation/tifon" target="_blank" rel="noopener">TIFON project page</a> of Airbus, which coordinates the project.
+      </p>
+
+      <h3>Companies</h3>
+      <div class="partner-grid">
+        <a href="https://www.airbus.com/" target="_blank" rel="noopener"><img src="src/images/partners/airbus.png" alt="Airbus"></a>
+        <a href="https://www.4i.ai/" target="_blank" rel="noopener"><img src="src/images/partners/4i.png" alt="4i Intelligent Insights"></a>
+        <a href="https://www.ctengineeringgroup.com/" target="_blank" rel="noopener"><img src="src/images/partners/ct_ingenieros.png" alt="CT Ingenieros (The CT Engineering Group)"></a>
+        <a href="https://www.navantia.es/" target="_blank" rel="noopener"><img src="src/images/partners/navantia.png" alt="Navantia"></a>
+        <a href="https://www.bertrandt.com/" target="_blank" rel="noopener"><img src="src/images/partners/bertrandt.png" alt="Bertrandt"></a>
+      </div>
+
+      <h3>Research organisations</h3>
+      <div class="partner-grid">
+        <a href="https://www.aimen.es/" target="_blank" rel="noopener"><img src="src/images/partners/aimen.png" alt="AIMEN Technology Centre"></a>
+        <a href="https://www.bsc.es/" target="_blank" rel="noopener"><img src="src/images/partners/bsc.png" alt="Barcelona Supercomputing Center"></a>
+        <a href="https://www.inta.es/" target="_blank" rel="noopener"><img src="src/images/partners/inta.png" alt="Instituto Nacional de Técnica Aeroespacial"></a>
+        <a href="https://www.us.es/" target="_blank" rel="noopener"><img src="src/images/partners/universidad_sevilla.png" alt="Universidad de Sevilla"></a>
+        <a href="https://www.uc3m.es/" target="_blank" rel="noopener"><img src="src/images/partners/uc3m.png" alt="Universidad Carlos III de Madrid"></a>
+        <a href="https://www.uah.es/" target="_blank" rel="noopener"><img src="src/images/partners/universidad_alcala.png" alt="Universidad de Alcalá"></a>
+        <a href="https://www.upm.es/" target="_blank" rel="noopener"><img src="src/images/partners/upm.png" alt="Universidad Politécnica de Madrid"></a>
+      </div>
+    </section>
+
+    <section id="acknowledgements" class="section">
+      <h2>Acknowledgements</h2>
+      <p>
+        Grant PLEC2023-010251 funded by MICIU/AEI/10.13039/501100011033. The TIFON project (file number MIG-20232039) is funded by the Centro para el Desarrollo Tecnológico y la Innovación (CDTI), with the support of the Ministerio de Ciencia e Innovación, through the TransMisiones 2023 initiative of the Programa Estatal para Catalizar la Innovación y el Liderazgo Empresarial, within the Plan Estatal de Investigación Científica, Técnica y de Innovación 2021&ndash;2023.
+      </p>
+      <div class="funding-logo">
+        <img src="src/images/funding/miciu_cdti_aei.jpg" alt="Gobierno de España, Ministerio de Ciencia, Innovación y Universidades, CDTI and Agencia Estatal de Investigación">
+      </div>
+
+      <p>
+        The authors also acknowledge funding from the European Union (project HERFUSE) under GA No 101140567. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or Clean Aviation Joint Undertaking. Neither the European Union nor Clean Aviation JU can be held responsible for them. L. Lacasa acknowledges partial support from project CSxAI (PID2024-157526NB-I00) funded by MICIU/AEI/10.13039/501100011033/FEDER, UE, project María de Maeztu (CEX2021-001164-M) funded by MICIU/AEI/10.13039/501100011033, and from the European Commission Chips Joint Undertaking project No. 101194363 (NEHIL).
+      </p>
+      <div class="partner-grid">
+        <a href="https://commission.europa.eu/index_en" target="_blank" rel="noopener"><img src="src/images/ec-logo-horiz_en.png" alt="European Commission"></a>
+        <a href="https://www.aei.gob.es/" target="_blank" rel="noopener"><img class="svg-logo" src="src/images/MICIU+AEI.svg" alt="MICIU and AEI"></a>
+        <a href="https://erc.europa.eu/homepage" target="_blank" rel="noopener"><img src="src/images/ERC_logo.png" alt="European Research Council"></a>
       </div>
     </section>
 
   </main>
 
   <footer class="footer">
-    <p>&copy; 2026 SHARP-Raptor Challenge Authors &middot;
+    <p>&copy; 2026 SHARP-Raptor Database Authors &middot;
       <a href="#">Paper</a> &middot;
       <a href="#">arXiv</a> &middot;
       <a href="https://github.com/ArnauMiro/pyLowOrder.git" target="_blank" rel="noopener">Code</a> &middot;
