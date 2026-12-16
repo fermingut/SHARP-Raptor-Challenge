@@ -9,6 +9,7 @@ name starts with `_`, so these files stay out of the website.
 | `sync_paper_metadata.py` | Copies the title, authors and affiliations of the paper into the website |
 | `sync_readme.py` | Copies the citation and the acknowledgements of the website into the README of the repository |
 | `update_leaderboard.py` | Downloads the Kaggle leaderboard for the Results section (daily GitHub Action) |
+| `database_figures.py` | Figures of the Database section |
 | `f22/` | Data of the 3D animation of the Database section |
 
 ## Paper metadata
@@ -67,3 +68,15 @@ python3 docs/_scripts/f22/pack_data.py <dir with the 4 files>  # also after edit
 ```
 
 Add `?f22t=<seconds>` to the URL of the page to freeze the animation at a given time.
+
+## Figures of the Database section
+
+`database_figures.py` draws the SVG figures of the Database section (`docs/src/images/database/`) from the data of
+the figures of the paper (folder `fig/` of the Overleaf project) and the Kaggle CSV files. The C<sub>p</sub> figure uses
+only training conditions (the three cases of the 3D animation): never use test conditions on the website.
+
+```bash
+python3 docs/_scripts/database_figures.py <paper fig dir> <kaggle data dir>
+```
+
+`docs/src/images/database/split.webp` is the split figure of the paper (`fig/dataset_split.png`), resized.

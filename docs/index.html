@@ -111,6 +111,10 @@
 
     <section id="database" class="section section-alt">
       <h2>Database</h2>
+      <p>
+        The SHARP-Raptor Database contains <strong>280 steady RANS solutions</strong> of the two-dimensional flow around a thin supersonic airfoil, from subsonic to supersonic conditions. The challenge uses the pressure coefficient on the airfoil surface; the complete flow fields will be released with the paper.
+      </p>
+
       <figure class="f22-figure">
         <div class="f22-title" aria-live="polite">SSAM-Gen5 aircraft and the cut of its innermost wing partition</div>
         <div class="f22-viewer" id="f22-viewer" data-src="src/f22/data.js?v=b2c90f32">
@@ -133,9 +137,6 @@
           The airfoil of the database is the section of the innermost wing partition of the SSAM-Gen5, an open-source generic model of a fifth-generation aircraft based on the F-22 Raptor (<a href="https://doi.org/10.3390/aerospace10090746" target="_blank" rel="noopener">Giannelis et al., 2023</a>). At the end of the animation, choose a flow condition to see the pressure coefficient field around the airfoil (three conditions of the training set).
         </figcaption>
       </figure>
-      <p>
-        The SHARP-Raptor Database contains <strong>280 steady RANS solutions</strong> of the two-dimensional flow around a thin supersonic airfoil, from subsonic to supersonic conditions. The challenge uses the pressure coefficient on the airfoil surface; the complete flow fields will be released with the paper.
-      </p>
 
       <div class="db-stats">
         <div class="db-stat"><strong>280</strong><span>flow conditions</span></div>
@@ -145,49 +146,82 @@
         <div class="db-stat"><strong>180 / 44 / 56</strong><span>training / validation / test</span></div>
       </div>
 
-      <h3>Geometry and mesh</h3>
-      <p>
-        The airfoil is a section of the wing of the SSAM-Gen5 model: symmetric, with a relative thickness of 4.3% and sharp leading and trailing edges, scaled to a chord of 0.3425&nbsp;m. The computational domain is a circle that extends about 3.5 chords upstream of the airfoil and 5.5 chords downstream. The hybrid mesh has 548,240 cells, with layers of hexahedra that resolve the boundary layer at the wall (first-cell y<sup>+</sup> of about 1), and 8,181 faces on the airfoil surface. The same mesh is used for every flow condition, so the surface points are the same in all the cases.
-      </p>
-
-      <h3>Flow conditions</h3>
-      <p>
-        Each condition is defined by two parameters: the freestream <strong>Mach number</strong>, from 0.3 to 1.5, and the <strong>angle of attack</strong>, from 0&deg; to 5&deg;. All the cases correspond to the same altitude (11&nbsp;km, International Standard Atmosphere), so the Reynolds number is not an independent input: it grows with the Mach number, from 7.5&times;10<sup>5</sup> to 3.7&times;10<sup>6</sup>. The 280 conditions combine a low-discrepancy (Halton) sampling of the whole range, a refinement of the transonic band 0.8&nbsp;&le;&nbsp;M<sub>&infin;</sub>&nbsp;&le;&nbsp;1.1, where shock waves form and the flow changes rapidly, and additional conditions concentrated at high angles of attack and low Mach numbers.
-      </p>
-
-      <h3>CFD simulations</h3>
-      <p>
-        The solutions were computed with the CODA finite-volume solver: steady Reynolds-averaged Navier&ndash;Stokes equations with the Spalart&ndash;Allmaras turbulence model and an adiabatic, no-slip wall. Every solution satisfies strict convergence criteria (residuals reduced by at least five orders of magnitude and stable lift, drag and moment coefficients), and a mesh-refinement study supports the resolution of the mesh. Each solution took about 150 core-hours on average, and the whole database 4.2&times;10<sup>4</sup> core-hours: a reference to weigh the cost of training a surrogate model against that of new simulations. The sharp leading edge produces local overshoots of C<sub>p</sub> in the first few surface faces; they are kept as computed by the solver.
-      </p>
-
-      <h3>Data available for the challenge</h3>
-      <p>
-        The challenge provides the pressure coefficient on the airfoil surface as CSV files in the <a href="https://www.kaggle.com/competitions/sharp-raptor-challenge/data" target="_blank" rel="noopener">Kaggle competition</a>:
-      </p>
-      <div class="table-container">
-        <table class="db-files">
-          <thead><tr><th>File</th><th>Content</th></tr></thead>
-          <tbody>
-            <tr><td><code>train.csv</code></td><td>One row per surface point and training or validation condition: <code>id, case_id, point_id, aoa, mach, cp</code></td></tr>
-            <tr><td><code>validation_cases.csv</code></td><td><code>case_id</code> of the 44 validation conditions</td></tr>
-            <tr><td><code>test.csv</code></td><td>The same inputs for the 56 test conditions, without <code>cp</code></td></tr>
-            <tr><td><code>airfoil_coordinates.csv</code></td><td>Coordinates <code>x, y</code> (in metres) of each <code>point_id</code>, ordered along the airfoil contour</td></tr>
-            <tr><td><code>sample_submission.csv</code></td><td>Template of a submission: <code>id, case_id, point_id, CP</code></td></tr>
-          </tbody>
-        </table>
+      <div class="db-explorer" id="db-explorer">
+        <div class="db-tabs" role="tablist" aria-label="Details of the database">
+          <span class="db-pill" aria-hidden="true"></span>
+          <button type="button" role="tab" id="db-tab-geometry" aria-controls="db-geometry" aria-selected="true" tabindex="0"><span class="db-long">Geometry &amp; mesh</span><span class="db-short">Geometry</span></button>
+          <button type="button" role="tab" id="db-tab-conditions" aria-controls="db-conditions" aria-selected="false" tabindex="-1"><span class="db-long">Flow conditions</span><span class="db-short">Conditions</span></button>
+          <button type="button" role="tab" id="db-tab-cfd" aria-controls="db-cfd" aria-selected="false" tabindex="-1"><span class="db-long">CFD simulations</span><span class="db-short">CFD</span></button>
+          <button type="button" role="tab" id="db-tab-split" aria-controls="db-split" aria-selected="false" tabindex="-1"><span class="db-long">Data split</span><span class="db-short">Split</span></button>
+          <button type="button" role="tab" id="db-tab-data" aria-controls="db-data" aria-selected="false" tabindex="-1"><span class="db-long">Challenge data</span><span class="db-short">Data</span></button>
+        </div>
+        <div class="db-panel" id="db-geometry" role="tabpanel" aria-labelledby="db-tab-geometry" tabindex="0">
+          <h3>Geometry and mesh</h3>
+          <p>
+            The airfoil is a section of the wing of the SSAM-Gen5 model: symmetric, with a relative thickness of 4.3% and sharp leading and trailing edges, scaled to a chord of 0.3425&nbsp;m. The computational domain is a circle that extends about 3.5 chords upstream of the airfoil and 5.5 chords downstream. The hybrid mesh has 548,240 cells, with layers of hexahedra that resolve the boundary layer at the wall (first-cell y<sup>+</sup> of about 1), and 8,181 faces on the airfoil surface. The same mesh is used for every flow condition, so the surface points are the same in all the cases.
+          </p>
+        <figure class="db-figure">
+          <img src="src/images/database/geometry.svg" alt="Computational domain, airfoil section and mesh around the leading and trailing edges" loading="lazy" width="860" height="625">
+          <figcaption>Computational domain, airfoil section and mesh on the plane of the airfoil around its sharp leading and trailing edges.</figcaption>
+        </figure>
+        </div>
+        <div class="db-panel" id="db-conditions" role="tabpanel" aria-labelledby="db-tab-conditions" tabindex="0">
+          <h3>Flow conditions</h3>
+          <p>
+            Each condition is defined by two parameters: the freestream <strong>Mach number</strong>, from 0.3 to 1.5, and the <strong>angle of attack</strong>, from 0&deg; to 5&deg;. All the cases correspond to the same altitude (11&nbsp;km, International Standard Atmosphere), so the Reynolds number is not an independent input: it grows with the Mach number, from 7.5&times;10<sup>5</sup> to 3.7&times;10<sup>6</sup>. The 280 conditions combine a low-discrepancy (Halton) sampling of the whole range, a refinement of the transonic band 0.8&nbsp;&le;&nbsp;M<sub>&infin;</sub>&nbsp;&le;&nbsp;1.1, where shock waves form and the flow changes rapidly, and additional conditions concentrated at high angles of attack and low Mach numbers.
+          </p>
+        <figure class="db-figure">
+          <img src="src/images/database/conditions.svg" alt="The 280 flow conditions in the plane of Mach number and angle of attack, coloured by sampling set" loading="lazy" width="860" height="440">
+          <figcaption>The 280 flow conditions of the database, coloured by the set they come from.</figcaption>
+        </figure>
+        </div>
+        <div class="db-panel" id="db-cfd" role="tabpanel" aria-labelledby="db-tab-cfd" tabindex="0">
+          <h3>CFD simulations</h3>
+          <p>
+            The solutions were computed with the CODA finite-volume solver: steady Reynolds-averaged Navier&ndash;Stokes equations with the Spalart&ndash;Allmaras turbulence model and an adiabatic, no-slip wall. Every solution satisfies strict convergence criteria (residuals reduced by at least five orders of magnitude and stable lift, drag and moment coefficients), and a mesh-refinement study supports the resolution of the mesh. Each solution took about 150 core-hours on average, and the whole database 4.2&times;10<sup>4</sup> core-hours: a reference to weigh the cost of training a surrogate model against that of new simulations.
+          </p>
+          <p>
+            The figure shows the pressure distribution of three training conditions (those of the animation): smooth in the subsonic case; in the transonic case, a plateau of locally supersonic flow on the upper surface, below the critical value C<sub>p</sub>*, terminated by a shock wave; and in the supersonic case, the almost linear and nearly symmetric distribution of a thin section. The sharp leading edge produces local overshoots of C<sub>p</sub> in the first few surface faces; they are kept as computed by the solver.
+          </p>
+        <figure class="db-figure">
+          <img src="src/images/database/cp.svg" alt="Pressure coefficient on the upper and lower surfaces of three training conditions" loading="lazy" width="860" height="330">
+          <figcaption>Pressure coefficient on the upper and lower surfaces of three training conditions; the vertical axes are reversed and have different ranges, and the overshoots at the leading edge lie outside them. C<sub>p</sub>* is the critical value, below which the flow is locally supersonic.</figcaption>
+        </figure>
+        </div>
+        <div class="db-panel" id="db-split" role="tabpanel" aria-labelledby="db-tab-split" tabindex="0">
+          <h3>Data split</h3>
+          <p>
+            The conditions are split into training (180), validation (44) and test (56) sets with SPlit, a method that selects subsets whose distribution matches that of the whole database, so that each set covers the whole range of flight conditions. Conditions that are almost duplicates of another one are always kept in the training set, so that no test condition is a near copy of a training one. The pressure coefficient of the test conditions is withheld and used to score the submissions.
+          </p>
+          <figure class="db-figure">
+            <img src="src/images/database/split.webp" alt="Training, validation and test conditions in the plane of Mach number and angle of attack" loading="lazy" width="1500" height="1013">
+            <figcaption>
+              Training, validation and test conditions in the plane of Mach number and angle of attack. The background shows the flow regime of each condition: supersonic if M<sub>&infin;</sub>&nbsp;&gt;&nbsp;1, subsonic if the flow is subsonic over the whole airfoil, and transonic otherwise. The solid line is the convex hull of the training conditions, which contains every test condition.
+            </figcaption>
+          </figure>
+        </div>
+        <div class="db-panel" id="db-data" role="tabpanel" aria-labelledby="db-tab-data" tabindex="0">
+          <h3>Data available for the challenge</h3>
+          <p>
+            The challenge provides the pressure coefficient on the airfoil surface as CSV files in the <a href="https://www.kaggle.com/competitions/sharp-raptor-challenge/data" target="_blank" rel="noopener">Kaggle competition</a>:
+          </p>
+          <div class="table-container">
+            <table class="db-files">
+              <thead><tr><th>File</th><th>Content</th></tr></thead>
+              <tbody>
+                <tr><td><code>train.csv</code></td><td>One row per surface point and training or validation condition: <code>id, case_id, point_id, aoa, mach, cp</code></td></tr>
+                <tr><td><code>validation_cases.csv</code></td><td><code>case_id</code> of the 44 validation conditions</td></tr>
+                <tr><td><code>test.csv</code></td><td>The same inputs for the 56 test conditions, without <code>cp</code></td></tr>
+                <tr><td><code>airfoil_coordinates.csv</code></td><td>Coordinates <code>x, y</code> (in metres) of each <code>point_id</code>, ordered along the airfoil contour</td></tr>
+                <tr><td><code>sample_submission.csv</code></td><td>Template of a submission: <code>id, case_id, point_id, CP</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The complete database will be published in HDF5 format (pyLOM <code>Dataset</code> format), together with the split of the conditions. It contains the surface data at the 8,181 points (pressure and skin-friction coefficients, y<sup>+</sup>) and the volume data at the 548,240 cell centres (conserved variables, pressure, temperature, transport properties and their gradients), for models that predict other wall quantities or the complete flow field.
+          </p>
+        </div>
       </div>
-      <p>
-        The conditions are split into training (180), validation (44) and test (56) sets with SPlit, a method that selects subsets whose distribution matches that of the whole database, so that each set covers the whole range of flight conditions. Conditions that are almost duplicates of another one are always kept in the training set, so that no test condition is a near copy of a training one. The pressure coefficient of the test conditions is withheld and used to score the submissions.
-      </p>
-      <figure class="db-figure">
-        <img src="src/images/database/split.webp" alt="Training, validation and test conditions in the plane of Mach number and angle of attack" loading="lazy" width="1500" height="1013">
-        <figcaption>
-          Training, validation and test conditions in the plane of Mach number and angle of attack. The background shows the flow regime of each condition: supersonic if M<sub>&infin;</sub>&nbsp;&gt;&nbsp;1, subsonic if the flow is subsonic over the whole airfoil, and transonic otherwise. The solid line is the convex hull of the training conditions, which contains every test condition.
-        </figcaption>
-      </figure>
-      <p>
-        The complete database will be published in HDF5 format (pyLOM <code>Dataset</code> format), together with the split of the conditions. It contains the surface data at the 8,181 points (pressure and skin-friction coefficients, y<sup>+</sup>) and the volume data at the 548,240 cell centres (conserved variables, pressure, temperature, transport properties and their gradients), for models that predict other wall quantities or the complete flow field.
-      </p>
 
     </section>
 
@@ -485,6 +519,57 @@
   </script>
 
   <script>
+    // Database: one panel at a time, chosen with a segmented selector whose pill slides under the names
+    // (click a name, drag the pill onto it, or use the arrow keys)
+    (() => {
+      const box = document.getElementById("db-explorer");
+      if (!box) return;
+      const bar = box.querySelector(".db-tabs"), pill = bar.querySelector(".db-pill");
+      const tabs = [...bar.querySelectorAll('[role="tab"]')];
+      const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+      const n = tabs.length;
+      let current = 0, drag = null;
+      const place = (pos) => { pill.style.transform = `translateX(${pos * 100}%)`; };
+      function select(k, focus) {
+        if (k !== current || focus === undefined) {
+          tabs.forEach((t, i) => {
+            const on = i === k;
+            t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; panels[i].hidden = !on;
+          });
+        }
+        current = k;
+        if (!drag || !drag.moved) place(k);
+        if (focus) tabs[k].focus();
+      }
+      box.classList.add("db-js");
+      tabs.forEach((t, i) => t.addEventListener("click", () => select(i, false)));
+      bar.addEventListener("keydown", (e) => {
+        const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+        const k = e.key === "Home" ? 0 : e.key === "End" ? n - 1 : d !== undefined ? (current + d + n) % n : null;
+        if (k === null) return;
+        e.preventDefault(); select(k, true);
+      });
+      bar.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        const r = bar.getBoundingClientRect();
+        drag = { id: e.pointerId, x0: e.clientX, left: r.left + 4, w: (r.width - 8) / n, moved: false };
+      });
+      bar.addEventListener("pointermove", (e) => {
+        if (!drag || e.pointerId !== drag.id) return;
+        if (!drag.moved) {
+          if (Math.abs(e.clientX - drag.x0) < 4) return;
+          drag.moved = true; bar.setPointerCapture(e.pointerId); bar.classList.add("db-dragging");
+        }
+        const pos = Math.min(n - 1, Math.max(0, (e.clientX - drag.left) / drag.w - 0.5));
+        place(pos);
+        if (Math.round(pos) !== current) select(Math.round(pos), false);
+      });
+      const end = () => { if (!drag) return; drag = null; bar.classList.remove("db-dragging"); place(current); };
+      bar.addEventListener("pointerup", end);
+      bar.addEventListener("pointercancel", end);
+      select(0);
+    })();
+
     // Methods: one family panel open at a time; clicking the open family closes it
     document.querySelectorAll(".family-card").forEach((card) => {
       card.addEventListener("click", () => {
