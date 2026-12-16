@@ -565,3 +565,48 @@ tr:last-child td {
   .marquee-set { flex-wrap: wrap; justify-content: center; gap: 24px 0; }
   .marquee-set[aria-hidden="true"] { display: none; }
 }
+
+/* ============ COLLAPSIBLE SECTIONS ============ */
+.section-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.section-label {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 10px;
+}
+
+.section-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+
+.section-chevron {
+  width: 10px;
+  height: 10px;
+  margin-top: -2px;
+  border-right: 2px solid var(--ink-soft);
+  border-bottom: 2px solid var(--ink-soft);
+  transform: rotate(-135deg) translate(-2px, -2px);
+  opacity: 0.55;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.section-toggle:hover .section-chevron { opacity: 1; }
+.section-toggle[aria-expanded="false"] .section-chevron { transform: rotate(45deg) translate(-2px, -2px); }
+
+/* a collapsed section keeps only its title */
+.section:has(.section-toggle[aria-expanded="false"]) { padding-bottom: 32px; }
+.section:has(.section-toggle[aria-expanded="false"]) h2 { margin-bottom: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .section-chevron { transition: none; }
+}
