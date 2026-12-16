@@ -355,63 +355,130 @@ tr:last-child td {
 .partner-grid img.svg-logo { height: 56px; max-width: 200px; }
 
 /* ============ METHODS ============ */
-.method-group {
-  max-width: var(--content-width, 760px);
-  margin: 40px auto 0;
-  text-align: left;
-  --group-colour: var(--accent);
-}
-
-.method-classical { --group-colour: #8a8f98; }
-.method-pointwise { --group-colour: var(--accent); }
-.method-global    { --group-colour: #3f7fd9; }
-
-.section .method-group h3 {
-  text-align: left;
-  margin: 0 0 8px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.method-group h3::before {
-  content: "";
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-  background: var(--group-colour);
-}
-
-.section .method-intro {
-  color: var(--ink-soft);
-  margin: 0 0 18px;
-  max-width: none;
-}
-
-.method-grid {
+.family-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: var(--content-width, 760px);
+  margin: 32px auto 0;
 }
 
-.method-card {
+.family-classical { --family-colour: #7d838d; }
+.family-pointwise { --family-colour: var(--accent); }
+.family-global    { --family-colour: #3f7fd9; }
+
+.family-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
   background: #fff;
   border: 1px solid var(--line);
-  border-top: 3px solid var(--group-colour);
+  border-top: 4px solid var(--family-colour);
+  border-radius: 12px;
+  padding: 22px 22px 18px;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.family-card:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.08); }
+.family-card:focus-visible { outline: 3px solid var(--family-colour); outline-offset: 2px; }
+
+.family-card[aria-expanded="true"] {
+  border-color: var(--family-colour);
+  box-shadow: 0 0 0 1px var(--family-colour), 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.family-icon {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--family-colour);
+  background: color-mix(in srgb, var(--family-colour) 12%, transparent);
+}
+
+.family-icon svg { width: 46px; height: 46px; fill: none; stroke: currentColor; stroke-width: 1.8;
+                   stroke-linecap: round; stroke-linejoin: round; }
+.family-icon svg .fill, .family-icon svg .fill circle { fill: currentColor; stroke: none; }
+
+.family-title { font-size: 1.15rem; font-weight: 700; }
+
+.family-desc { font-size: 0.92rem; line-height: 1.5; color: var(--ink-soft); flex: 1; }
+
+.family-more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--family-colour);
+}
+
+.family-chevron {
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.family-card[aria-expanded="true"] .family-chevron { transform: rotate(-135deg); }
+
+.family-panel {
+  max-width: var(--content-width, 760px);
+  margin: 24px auto 0;
+  text-align: left;
+  animation: panel-in 0.25s ease;
+}
+
+@keyframes panel-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+.section .family-panel h3 {
+  text-align: left;
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  color: var(--family-colour);
+}
+
+.method-list { display: flex; flex-direction: column; gap: 10px; }
+
+.method-row {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 20px;
+  align-items: baseline;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--family-colour);
   border-radius: 10px;
-  padding: 16px 18px;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  padding: 14px 20px;
 }
 
-.method-card h4 {
-  margin: 0 0 6px;
-  font-size: 1rem;
-}
+.method-row h4 { margin: 0; font-size: 0.98rem; }
 
-.section .method-card p {
+.section .method-row p {
   margin: 0;
   max-width: none;
   font-size: 0.92rem;
   line-height: 1.5;
   color: var(--ink-soft);
+}
+
+@media (max-width: 800px) {
+  .family-grid { grid-template-columns: 1fr; }
+  .method-row { grid-template-columns: 1fr; gap: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .family-card, .family-chevron { transition: none; }
+  .family-panel { animation: none; }
 }

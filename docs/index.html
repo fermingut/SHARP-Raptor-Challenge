@@ -126,70 +126,80 @@
     <section id="methods" class="section">
       <h2>Methods</h2>
       <p>
-        We provide ten baseline regressors, grouped in three families. All of them learn from the 180 flight conditions of the training set; the 44 validation conditions are used to select their hyperparameters, and the 56 test conditions are kept for the final evaluation. The neural networks are trained with several random seeds, while the classical methods are deterministic. Full details are given in the paper.
+        We provide ten baseline regressors, grouped in three families. All of them learn from the 180 flight conditions of the training set; the 44 validation conditions are used to select their hyperparameters, and the 56 test conditions are kept for the final evaluation. The neural networks are trained with several random seeds, while the classical methods are deterministic. Select a family to see its methods; full details are given in the paper.
       </p>
 
-      <div class="method-group method-classical">
+      <div class="family-grid">
+        <button type="button" class="family-card family-classical" aria-expanded="false" aria-controls="methods-classical">
+          <span class="family-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 36 L20 10 L40 18 L30 40 Z M20 10 L30 40 M8 36 L30 40 M20 10 L24 26 L8 36 M24 26 L40 18 M24 26 L30 40"/><circle cx="8" cy="36" r="2.6"/><circle cx="20" cy="10" r="2.6"/><circle cx="40" cy="18" r="2.6"/><circle cx="30" cy="40" r="2.6"/><circle class="fill" cx="24" cy="26" r="3.2"/></svg></span>
+          <span class="family-title">Classical baselines</span>
+          <span class="family-desc">Interpolation in the plane of flight conditions: the whole C<sub>p</sub> distribution of a new condition is built from the distributions of the training conditions, with no iterative training.</span>
+          <span class="family-more"><span class="family-count">5 methods</span><span class="family-chevron" aria-hidden="true"></span></span>
+        </button>
+        <button type="button" class="family-card family-pointwise" aria-expanded="false" aria-controls="methods-pointwise">
+          <span class="family-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 26 C10 17 26 15 44 24 C26 30 12 31 4 26 Z"/><circle class="fill" cx="25" cy="18.6" r="2.8"/><circle cx="25" cy="18.6" r="7.5"/><path d="M25 6 V11 M25 26 V31 M12.5 18.6 H17.5 M32.5 18.6 H37.5"/></svg></span>
+          <span class="family-title">Pointwise models</span>
+          <span class="family-desc">Neural networks that predict the pressure coefficient at a single surface point from its coordinates and the flight condition, (<em>x</em>, <em>z</em>, M, &alpha;) &rarr; C<sub>p</sub>; the distribution is obtained by querying every point.</span>
+          <span class="family-more"><span class="family-count">3 methods</span><span class="family-chevron" aria-hidden="true"></span></span>
+        </button>
+        <button type="button" class="family-card family-global" aria-expanded="false" aria-controls="methods-global">
+          <span class="family-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 26 C10 17 26 15 44 24 C26 30 12 31 4 26 Z"/><g class="fill"><circle cx="4" cy="26" r="2.2"/><circle cx="12" cy="19.6" r="2.2"/><circle cx="21" cy="17.4" r="2.2"/><circle cx="30" cy="18.6" r="2.2"/><circle cx="38" cy="21.4" r="2.2"/><circle cx="44" cy="24" r="2.2"/><circle cx="34" cy="26.6" r="2.2"/><circle cx="24" cy="28.6" r="2.2"/><circle cx="13" cy="28.8" r="2.2"/></g><path d="M8 40 C14 40 16 34 22 36 C28 38 32 42 40 40"/></svg></span>
+          <span class="family-title">Global models</span>
+          <span class="family-desc">Neural networks that predict the complete C<sub>p</sub> distribution of a flight condition at once, exploiting the relation between neighbouring points of the surface.</span>
+          <span class="family-more"><span class="family-count">2 methods</span><span class="family-chevron" aria-hidden="true"></span></span>
+        </button>
+      </div>
+
+      <div class="family-panel family-classical" id="methods-classical" hidden>
         <h3>Classical baselines</h3>
-        <p class="method-intro">
-          Interpolation in the plane of flight conditions, which predicts the whole C<sub>p</sub> distribution of a condition at once from the training distributions. No iterative training is involved. The Mach number is given more weight than the angle of attack in the distances between conditions.
-        </p>
-        <div class="method-grid">
-          <article class="method-card">
+        <div class="method-list">
+          <article class="method-row">
             <h4>Linear interpolation</h4>
             <p>Delaunay triangulation of the training conditions; the prediction combines the distributions at the three vertices of the enclosing triangle with barycentric weights.</p>
           </article>
-          <article class="method-card">
+          <article class="method-row">
             <h4>k-nearest neighbours</h4>
             <p>Inverse-distance weighted mean of the distributions of the <em>k</em> nearest training conditions.</p>
           </article>
-          <article class="method-card">
+          <article class="method-row">
             <h4>Radial basis functions (RBF)</h4>
             <p>Weighted sum of radial functions of the distances to the training conditions plus a low-degree polynomial, fitted to reproduce the training distributions exactly or with smoothing.</p>
           </article>
-          <article class="method-card">
+          <article class="method-row">
             <h4>POD+RBF</h4>
             <p>The training distributions are compressed into a few proper orthogonal decomposition (POD) modes, and the modal coefficients are interpolated with RBF.</p>
           </article>
-          <article class="method-card">
+          <article class="method-row">
             <h4>Isomap+RBF</h4>
             <p>Isomap embeds the distributions in a low-dimensional nonlinear manifold; RBF interpolation maps the flight condition to the embedding and the embedding back to the distribution.</p>
           </article>
         </div>
       </div>
-
-      <div class="method-group method-pointwise">
+      <div class="family-panel family-pointwise" id="methods-pointwise" hidden>
         <h3>Pointwise models</h3>
-        <p class="method-intro">
-          Neural networks that predict the pressure coefficient at a single surface point from its coordinates and the flight condition, (<em>x</em>, <em>z</em>, M, &alpha;) &rarr; C<sub>p</sub>. The full distribution is obtained by querying every point of the airfoil.
-        </p>
-        <div class="method-grid">
-          <article class="method-card">
+        <div class="method-list">
+          <article class="method-row">
             <h4>Multilayer perceptron (MLP)</h4>
             <p>Fully connected feed-forward network with ELU activations, trained with AdamW to minimize the mean squared error.</p>
           </article>
-          <article class="method-card">
+          <article class="method-row">
             <h4>Gradient-enhanced MLP (MLPG)</h4>
             <p>The same network trained with a gradient-weighted loss that penalizes errors more at points where the predicted C<sub>p</sub> changes quickly along the surface, such as the leading edge and shocks.</p>
           </article>
-          <article class="method-card">
+          <article class="method-row">
             <h4>Kolmogorov-Arnold network (KAN)</h4>
             <p>Inspired by the Kolmogorov-Arnold representation theorem: the fixed activations and linear weights of the MLP are replaced by learnable univariate functions on the edges of the network.</p>
           </article>
         </div>
       </div>
-
-      <div class="method-group method-global">
+      <div class="family-panel family-global" id="methods-global" hidden>
         <h3>Global models</h3>
-        <p class="method-intro">
-          Neural networks that predict the complete C<sub>p</sub> distribution of a flight condition at once, so they can exploit the relation between neighbouring points of the surface.
-        </p>
-        <div class="method-grid">
-          <article class="method-card">
+        <div class="method-list">
+          <article class="method-row">
             <h4>Diffusion transformer (DiT)</h4>
             <p>Generative model trained by flow matching: a transformer conditioned on (M, &alpha;) learns to transform random noise into the pressure distribution by integrating an ordinary differential equation.</p>
           </article>
-          <article class="method-card">
+          <article class="method-row">
             <h4>Graph U-Net (GUNET)</h4>
             <p>Encoder-decoder graph neural network on the ring of surface points: graph convolutions and self-attention at several coarsening levels, with skip connections between encoder and decoder.</p>
           </article>
@@ -295,6 +305,25 @@
       <a href="https://www.kaggle.com/competitions/sharp-raptor-challenge" target="_blank" rel="noopener">Leaderboard</a>
     </p>
   </footer>
+
+  <script>
+    // Methods: one family panel open at a time; clicking the open family closes it
+    document.querySelectorAll(".family-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const open = card.getAttribute("aria-expanded") === "true";
+        document.querySelectorAll(".family-card").forEach((other) => {
+          other.setAttribute("aria-expanded", "false");
+          document.getElementById(other.getAttribute("aria-controls")).hidden = true;
+        });
+        if (!open) {
+          card.setAttribute("aria-expanded", "true");
+          const panel = document.getElementById(card.getAttribute("aria-controls"));
+          panel.hidden = false;
+          panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
+  </script>
 
   <script>
     function copyBibtex(elementId, btn) {
