@@ -19,7 +19,7 @@ The script rewrites the blocks between the `<!-- BEGIN paper:... -->` / `<!-- EN
 ### Kaggle leaderboard
 
 The Results section shows the public leaderboard of the Kaggle competition, stored in `docs/src/leaderboard.js`.
-The GitHub Action `.github/workflows/update-kaggle-leaderboard.yml` updates it every day at 23:00 UTC (00:00 in Madrid in winter) (or on demand from the
+The GitHub Action `.github/workflows/update-kaggle-leaderboard.yml` updates it every day at 00:00 UTC (or on demand from the
 Actions tab, "update-kaggle-leaderboard" → "Run workflow") with `scripts/update_leaderboard.py`, and commits it to
 `main` only when the leaderboard has changed. It needs the repository secret `KAGGLE_API_TOKEN` (an API token of
 the Kaggle settings page; the legacy `KAGGLE_USERNAME` + `KAGGLE_KEY` pair also works). To update it by hand:
