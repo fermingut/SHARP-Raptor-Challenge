@@ -155,7 +155,7 @@ sup { font-size: 0.65em; }
   --section-bg: var(--bg-light);
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 16px 24px 56px;
+  padding: 0 24px;   /* vertical spacing inside the title and the body, so that pinned titles touch each other */
   text-align: center; /* Centra los títulos y la alineación general */
 }
 
@@ -314,7 +314,7 @@ tr:last-child td {
 /* ============ RESPONSIVE ============ */
 @media (max-width: 600px) {
   .hero { padding: 48px 16px 36px; }
-  .section { padding: 12px 16px 40px; }
+  .section { padding: 0 16px; }
 }
 /* ============ COLLABORATORS, TIFON PARTNERS AND FUNDING ============ */
 .collab-label {
@@ -403,17 +403,24 @@ tr:last-child td {
   position: sticky;
   top: var(--band-h, 46px);
   z-index: 5;
-  padding: 12px 0 18px;
+  padding: 24px 0 18px;
   margin-bottom: 10px;
   background: var(--section-bg);
   box-shadow: 0 0 0 100vmax var(--section-bg);   /* background across the whole width of the page */
   clip-path: inset(0 -100vmax);
 }
+.section-body { padding-bottom: 56px; }
+.section:not(:has(.section-body)) { padding-bottom: 56px; }   /* without JavaScript */
 .section > h2::after {
   content: ""; position: absolute; left: -100vmax; right: -100vmax; bottom: 0; height: 1px;
   background: var(--line); opacity: 0; transition: opacity 0.2s ease;
 }
 .section > h2.is-stuck::after { opacity: 1; }
+@media (max-width: 600px) {
+  .section-body { padding-bottom: 40px; }
+  .section:not(:has(.section-body)) { padding-bottom: 40px; }
+  .section > h2 { padding-top: 18px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .link-band, .link-band .btn, .link-band .link-row { transition: none; }
 }
@@ -646,8 +653,7 @@ tr:last-child td {
 .section-toggle[aria-expanded="false"] .section-chevron { transform: rotate(45deg) translate(-2px, -2px); }
 
 /* a collapsed section keeps only its title */
-.section:has(.section-toggle[aria-expanded="false"]) { padding-bottom: 32px; }
-.section:has(.section-toggle[aria-expanded="false"]) h2 { margin-bottom: 0; }
+.section:has(.section-toggle[aria-expanded="false"]) h2 { margin-bottom: 0; padding-bottom: 26px; }
 
 @media (prefers-reduced-motion: reduce) {
   .section-chevron { transition: none; }
