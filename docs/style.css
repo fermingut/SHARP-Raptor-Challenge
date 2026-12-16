@@ -521,3 +521,47 @@ tr:last-child td {
 @media (max-width: 600px) {
   .logos img { height: 40px; }
 }
+
+/* ============ TIFON PARTNERS: SCROLLING LOGOS ============ */
+.marquee {
+  max-width: var(--content-width, 760px);
+  margin: 0 auto 36px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--duration, 35s) linear infinite;
+}
+
+.marquee-reverse .marquee-track { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* each set ends with the same spacing as between its logos, so that shifting by one set (-50%) is seamless */
+.marquee-set { display: flex; align-items: center; }
+.marquee-set > * { flex: none; margin-right: 64px; }
+
+.marquee-set img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 60px;
+  max-width: 170px;
+  opacity: 0.9;
+  transition: opacity 0.15s ease;
+}
+
+.marquee-set img:hover { opacity: 1; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* no motion: show every logo once, wrapped and centred */
+@media (prefers-reduced-motion: reduce) {
+  .marquee { -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none; width: auto; }
+  .marquee-set { flex-wrap: wrap; justify-content: center; gap: 24px 0; }
+  .marquee-set[aria-hidden="true"] { display: none; }
+}
