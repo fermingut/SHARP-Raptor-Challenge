@@ -507,6 +507,44 @@
       });
     });
 
+    // Sticky band and section titles: the band gets smaller once pinned (its measured heights go to the CSS
+    // variables --band-h and --band-shrink), and the pinned section title gets a divider line
+    (() => {
+      const band = document.querySelector(".link-band");
+      if (!band) return;
+      const root = document.documentElement;
+      const sentinel = document.createElement("div");
+      sentinel.setAttribute("aria-hidden", "true");
+      sentinel.style.height = "1px"; sentinel.style.marginBottom = "-1px";
+      band.before(sentinel);
+      let bandH = 46;
+      function measure() {
+        const stuck = band.classList.contains("is-stuck");
+        band.classList.add("no-anim");
+        band.classList.remove("is-stuck");
+        const full = band.offsetHeight;
+        band.classList.add("is-stuck");
+        bandH = band.offsetHeight;
+        band.classList.toggle("is-stuck", stuck);
+        void band.offsetHeight;
+        band.classList.remove("no-anim");
+        root.style.setProperty("--band-h", bandH + "px");
+        root.style.setProperty("--band-shrink", full - bandH + "px");
+      }
+      measure();
+      let timer = 0;
+      window.addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(() => { measure(); update(); }, 150); });
+      const titles = [...document.querySelectorAll("section.section > h2")];
+      let frame = 0;
+      function update() {
+        frame = 0;
+        band.classList.toggle("is-stuck", sentinel.getBoundingClientRect().top < 0);
+        titles.forEach((h) => h.classList.toggle("is-stuck", h.getBoundingClientRect().top <= bandH + 0.5));
+      }
+      window.addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+      update();
+    })();
+
     // Links to a section (link band, footer) open it if it was collapsed
     function openSectionFromHash() {
       const section = document.getElementById(location.hash.slice(1));
