@@ -332,6 +332,44 @@
   </footer>
 
   <script>
+    // Sections: every section can be collapsed and expanded from its title; all start expanded.
+    // Without JavaScript the page is shown as plain, fully expanded sections.
+    document.querySelectorAll("section.section").forEach((section) => {
+      const h2 = section.querySelector(":scope > h2");
+      if (!h2) return;
+      const body = document.createElement("div");
+      body.className = "section-body";
+      body.id = section.id + "-body";
+      while (h2.nextSibling) body.appendChild(h2.nextSibling);
+      section.appendChild(body);
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "section-toggle";
+      button.setAttribute("aria-expanded", "true");
+      button.setAttribute("aria-controls", body.id);
+      button.innerHTML = '<span class="section-label"></span><span class="section-chevron" aria-hidden="true"></span>';
+      button.firstChild.textContent = h2.textContent;
+      h2.textContent = "";
+      h2.appendChild(button);
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", String(!open));
+        body.hidden = open;
+      });
+    });
+
+    // Links to a section (link band, footer) open it if it was collapsed
+    function openSectionFromHash() {
+      const section = document.getElementById(location.hash.slice(1));
+      const button = section && section.querySelector(".section-toggle");
+      if (button && button.getAttribute("aria-expanded") === "false") button.click();
+    }
+    window.addEventListener("hashchange", openSectionFromHash);
+    document.querySelectorAll('a[href^="#"]').forEach((a) =>
+      a.addEventListener("click", () => setTimeout(openSectionFromHash, 0)));
+  </script>
+
+  <script>
     // Methods: one family panel open at a time; clicking the open family closes it
     document.querySelectorAll(".family-card").forEach((card) => {
       card.addEventListener("click", () => {
