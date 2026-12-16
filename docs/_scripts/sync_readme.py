@@ -51,7 +51,7 @@ def acknowledgements(page):
         sys.exit('<section id="acknowledgements"> not found in docs/index.html')
     out = []
     # paragraphs and logo rows, in the order of the page
-    for item in re.finditer(r'<p[^>]*>(.*?)</p>|<div class="(funding-logo|partner-grid)">(.*?)</div>', m.group(1), re.S):
+    for item in re.finditer(r'<p[^>]*>(.*?)</p>|<div class="(funding-logo|partner-grid)[^"]*">(.*?)</div>', m.group(1), re.S):
         if item.group(1) is not None:
             out.append(text(item.group(1)))
             continue
