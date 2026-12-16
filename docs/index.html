@@ -102,7 +102,7 @@
         Typically, C<sub>p</sub> curves are obtained by running expensive Reynolds-Averaged Navier-Stokes (RANS) CFD simulations. Since each simulation can take from several minutes to hours, exploring the vast multi-dimensional operating space during early-stage aircraft design is computationally prohibitive.
       </p>
       <p>
-        <strong>The SHARP-Raptor Database</strong> and its associated regression challenge address this bottleneck as a supersonic machine learning benchmark for surrogate modeling. Given only two inputs—the freestream <strong>Mach number</strong> and the <strong>angle of attack (&alpha;)</strong>—your task is to build a model capable of accurately predicting the complete C<sub>p</sub> distribution across 13,862 physical points of an F-22 fighter airfoil section. 
+        <strong>The SHARP-Raptor Database</strong> and its associated regression challenge address this bottleneck as a supersonic machine learning benchmark for surrogate modeling. Given only two inputs—the freestream <strong>Mach number</strong> and the <strong>angle of attack (&alpha;)</strong>—your task is to build a model capable of accurately predicting the complete C<sub>p</sub> distribution across 8,181 physical points of an F-22 fighter airfoil section. 
       </p>
       <p>
         By substituting expensive physics solvers with instantaneous ML inference, this challenge aims to evaluate the limits of ML models in learning and generalization across highly non-linear subsonic, transonic, and supersonic flow regimes.
@@ -117,12 +117,12 @@
       
       <p>Each flow condition is parameterized by:</p>
       <ul>
-        <li><strong>Mach number (<code>mach</code>):</strong> Freestream Mach number, ranging from <strong>0.3 to 1.4</strong> (covering subsonic, transonic, and supersonic regimes).</li>
+        <li><strong>Mach number (<code>mach</code>):</strong> Freestream Mach number, ranging from <strong>0.3 to 1.5</strong> (covering subsonic, transonic, and supersonic regimes).</li>
         <li><strong>Angle of attack (<code>alpha</code> / <code>aoa</code>):</strong> Angle of attack in degrees, ranging from <strong>0&deg; to 5&deg;</strong>.</li>
       </ul>
 
       <p>
-        For each combination of Mach and &alpha;, the pressure coefficient (<strong>C<sub>p</sub></strong>) is provided at <strong>13,862 fixed points</strong> along the airfoil's boundary. The same physical points (mapped via <code>point_id</code>) are preserved across all data files. 
+        For each combination of Mach and &alpha;, the pressure coefficient (<strong>C<sub>p</sub></strong>) is provided at <strong>8,181 fixed points</strong> along the airfoil's boundary. The same physical points (mapped via <code>point_id</code>) are preserved across all data files. 
       </p>
 
     </section>
