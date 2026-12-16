@@ -9,7 +9,8 @@ and airfoil.json (build_airfoil.py), whose cases must be the same, in the same o
     h5dump -d /DATASET/FIELDS/AugState_PressureEffective/value -s "0,<k>" -c "<N>,1" -b LE -o field_p_<k>.bin ...
 
 For each case, C_p = (p - p_inf) / (0.5 gamma p_inf M^2), with p_inf the median pressure upstream (x < LE - 2.5 c),
-is interpolated on a regular grid around the airfoil and drawn with the colour map of the website and iso-lines;
+is interpolated on a regular grid around the airfoil and drawn with the colour map of the website (no iso-lines:
+the piecewise-linear interpolation of the cell values makes them look noisy);
 the inside of the airfoil is transparent and the image fades out towards its borders.
 Output: field.json with, per case, a WebP image (base64) and its extent in airfoil coordinates.
 
@@ -86,8 +87,6 @@ def main():
         fig = plt.figure(figsize=(W / 100, H / 100), dpi=100)
         axp = fig.add_axes([0, 0, 1, 1]); axp.set_axis_off()
         axp.imshow(gf, cmap=CMAP, norm=norm, extent=(x0, x1, y0, y1), interpolation='bilinear')
-        levels = np.linspace(lo, hi, 25)
-        axp.contour(gx, gy, np.ma.masked_where(inside, gf), levels=levels, colors='white', linewidths=0.5, alpha=0.18)
         axp.set_xlim(x0, x1); axp.set_ylim(y0, y1)
         buf = io.BytesIO(); fig.savefig(buf, format='png', dpi=100); plt.close(fig)
         rgb = np.array(Image.open(buf).convert('RGB').resize((W, H)))

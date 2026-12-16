@@ -188,9 +188,13 @@ window.initF22Viewer = function (THREE) {
       outerGroup.position.y = -0.16 * move;
       scene.updateMatrixWorld(true);              // clipping planes and camera need the current matrices
       // cutting plane: from the wing tip to the station
-      cutter.position.set(0.47, lerp(-0.29, Y, b), 0);
-      planeMat.opacity = 0.26 * clamp(u(t, [PH.sweep[0], PH.sweep[0] + 0.4]), 0, 1) * (1 - u(t, [PH.glow[0] + 0.2, PH.glow[1]]));
-      edgeMat.opacity = planeMat.opacity * 3;
+      // at the station it closes onto the section line (instead of fading out: a large faint plane looked like a box)
+      const k = ease(u(t, [PH.glow[0], PH.glow[1] - 0.1]));
+      cutter.position.set(lerp(0.47, (le + te) / 2, k), lerp(-0.29, Y, b), 0);
+      cutter.scale.set(lerp(1, chord / 0.46, k), lerp(1, 0.01, k), 1);
+      cutter.visible = t > PH.sweep[0] && k < 1;
+      planeMat.opacity = 0.26 * clamp(u(t, [PH.sweep[0], PH.sweep[0] + 0.4]), 0, 1);
+      edgeMat.opacity = planeMat.opacity * 3 * (1 - k);
       // section outline and cap
       tubeMat.opacity = g * (1 - sw);
       capMat.opacity = 0.9 * g * (1 - sw);
@@ -216,6 +220,12 @@ window.initF22Viewer = function (THREE) {
       camera.position.copy(t < PH.fly[0] ? P0.clone().lerp(P1, a) : P1.clone().lerp(P2, f));
       camera.lookAt(target0.clone().lerp(S, f));
     }
+
+    // compile the shaders of the later states now (clipping, transparent aircraft), so that the cut does not stall
+    setPlanes(bodyMat, keepLocal, model); setPlanes(outerMat, outerLocal, outerGroup);
+    renderer.compile(scene, camera);
+    bodyMat.transparent = true; bodyMat.needsUpdate = true; renderer.compile(scene, camera);
+    bodyMat.transparent = false; bodyMat.needsUpdate = true;
 
     function resize() {
       const wpx = host.clientWidth, hpx = host.clientHeight;
