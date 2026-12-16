@@ -111,6 +111,25 @@
 
     <section id="database" class="section section-alt">
       <h2>Database</h2>
+      <figure class="f22-figure">
+        <div class="f22-viewer" id="f22-viewer" data-src="src/f22/data.js">
+          <div class="f22-canvas"></div>
+          <div class="f22-caption" aria-live="polite"></div>
+          <div class="f22-colorbar" aria-hidden="true">
+            <span class="f22-bar"></span>
+            <span class="f22-min"></span><span class="f22-zero">0</span><span class="f22-max"></span>
+            <span class="f22-label">C<sub>p</sub></span>
+          </div>
+          <div class="f22-buttons">
+            <div class="f22-cases" role="group" aria-label="Flow condition"></div>
+            <button type="button" class="f22-replay">Replay</button>
+          </div>
+          <p class="f22-fallback">The 3D view needs JavaScript and WebGL.</p>
+        </div>
+        <figcaption>
+          The airfoil of the database is the section of the innermost wing partition of the SSAM-Gen5, an open-source generic model of a fifth-generation aircraft based on the F-22 Raptor (<a href="https://doi.org/10.3390/aerospace10090746" target="_blank" rel="noopener">Giannelis et al., 2023</a>). At the end of the animation, drag to rotate the view and choose a flow condition to see its C<sub>p</sub>.
+        </figcaption>
+      </figure>
       <p>
         All samples in this dataset correspond to <strong>the exact same fixed airfoil geometry</strong> (an F-22 Raptor airfoil section), evaluated across various flow conditions. The geometry and point distribution remain identical across all cases; only the flow environment changes.
       </p>
@@ -437,6 +456,18 @@
         }
       });
     });
+  </script>
+
+  <script src="src/f22/viewer.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+                   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
+  <script type="module">
+    // three.js for the 3D animation of the Database section (src/f22/viewer.js)
+    Promise.all([import("three"), import("three/addons/controls/OrbitControls.js")])
+      .then(([THREE, addons]) => window.initF22Viewer(THREE, addons.OrbitControls))
+      .catch(() => document.getElementById("f22-viewer").classList.add("f22-failed"));
   </script>
 
   <script>

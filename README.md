@@ -31,3 +31,17 @@ pip install kaggle six
 KAGGLE_API_TOKEN=... python3 scripts/update_leaderboard.py         # download from Kaggle
 python3 scripts/update_leaderboard.py --csv leaderboard.csv        # or use a CSV downloaded from Kaggle
 ```
+
+### 3D animation of the Database section
+
+`docs/src/f22/viewer.js` (three.js, loaded from jsDelivr) shows the SSAM-Gen5 aircraft (Giannelis et al., 2023),
+the cut of its innermost wing partition (y = 0.10 in the units of the model) and the airfoil of the database
+coloured by C<sub>p</sub>. Its data, `docs/src/f22/data.js`, are generated with the scripts of `scripts/f22/`:
+
+```bash
+python3 scripts/f22/build_aircraft.py ssam.h5            # numpy, h5py, vtk: aircraft.bin + section.json
+python3 scripts/f22/build_airfoil.py <kaggle data dir>   # standard library: airfoil.json (3 conditions)
+python3 scripts/f22/pack_data.py <dir with the three files>
+```
+
+Add `?f22t=<seconds>` to the URL of the page to freeze the animation at a given time.
