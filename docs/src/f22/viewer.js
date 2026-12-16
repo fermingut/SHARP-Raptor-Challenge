@@ -74,11 +74,20 @@ window.initF22Viewer = function (THREE) {
 
     const skin = (opts) => new THREE.MeshStandardMaterial(Object.assign({
       color: 0xc3c9d2, metalness: 0.35, roughness: 0.5, side: THREE.DoubleSide }, opts));
+    // each part has a depth-only copy drawn first, so that when it becomes translucent only its outer skin is seen
+    // (a translucent double-sided mesh alone shows all its inner faces at once, as an x-ray)
+    const depthOnly = (opts) => new THREE.MeshBasicMaterial(Object.assign({ colorWrite: false, side: THREE.DoubleSide,
+      polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }, opts));
     const bodyMat = skin({ clipIntersection: true });
     const body = new THREE.Mesh(geo, bodyMat); model.add(body);
+    const bodyDepthMat = depthOnly({ clipIntersection: true });
+    const bodyDepth = new THREE.Mesh(geo, bodyDepthMat); model.add(bodyDepth);
     const outerGroup = new THREE.Group(); model.add(outerGroup);
-    const outerMat = skin({ clipIntersection: false, transparent: true });
-    const outer = new THREE.Mesh(geo, outerMat); outerGroup.add(outer);
+    const outerMat = skin({ clipIntersection: false, transparent: true, depthWrite: false });
+    const outer = new THREE.Mesh(geo, outerMat); outer.renderOrder = 6; outerGroup.add(outer);
+    // drawn after the aircraft and the section, before the colour of the outer wing
+    const outerDepthMat = depthOnly({ clipIntersection: false, transparent: true });
+    const outerDepth = new THREE.Mesh(geo, outerDepthMat); outerDepth.renderOrder = 5; outerGroup.add(outerDepth);
 
     // ---------------- cutting plane, section, cap ----------------
     const accent = 0xff7a1a;
@@ -152,19 +161,46 @@ window.initF22Viewer = function (THREE) {
       root.querySelector(".f22-min").textContent = fc.lo.toFixed(1);
       root.querySelector(".f22-max").textContent = fc.hi.toFixed(1);
       root.querySelector(".f22-zero").style.left = (100 * -fc.lo) / (fc.hi - fc.lo) + "%";
-      caption.innerHTML = `Pressure coefficient field &middot; ${c.name}: M<sub>&infin;</sub> = ${c.mach.toFixed(2)}, ` +
-                          `&alpha; = ${c.aoa.toFixed(1)}&deg; <span class="f22-note">(training condition)</span>`;
-      root.querySelectorAll(".f22-case").forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === k)));
+      caption.innerHTML = `(M<sub>&infin;</sub>, &alpha;) = (${c.mach.toFixed(2)}, ${c.aoa.toFixed(1)}&deg;)` +
+                          `<span class="f22-note">training condition</span>`;
+      current = k;
+      if (!dragging) slider.value = k;
+      slider.setAttribute("aria-valuetext", c.name);
+      ticks.forEach((b, i) => b.classList.toggle("f22-on", i === k));
       if (window.__f22redraw) window.__f22redraw();
     }
+    // case selector: a thumb that slides over the conditions (it can be dragged, or a condition clicked)
     const cases = root.querySelector(".f22-cases");
-    af.cases.forEach((c, k) => {
+    const last = af.cases.length - 1;
+    let current = -1, dragging = false;
+    const slider = document.createElement("input");
+    Object.assign(slider, { type: "range", min: 0, max: last, step: 0.01, className: "f22-slider" });
+    slider.setAttribute("aria-label", "Flow condition");
+    const tickRow = document.createElement("div"); tickRow.className = "f22-ticks";
+    const ticks = af.cases.map((c, k) => {
       const b = document.createElement("button");
-      b.type = "button"; b.className = "f22-case"; b.textContent = c.name;
+      b.type = "button"; b.textContent = c.name; b.tabIndex = -1;
+      b.style.left = `calc(9px + (100% - 18px) * ${k / last})`;
       b.addEventListener("click", () => showCase(k));
-      cases.appendChild(b);
+      tickRow.appendChild(b);
+      return b;
     });
-    showCase(Math.min(1, af.cases.length - 1));
+    cases.append(slider, tickRow);
+    slider.addEventListener("input", () => {
+      dragging = true;
+      const k = Math.round(parseFloat(slider.value));
+      if (k !== current) showCase(k);
+    });
+    slider.addEventListener("change", () => { dragging = false; slider.value = current; });
+    slider.addEventListener("keydown", (e) => {
+      const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+      if (d === undefined) return;
+      e.preventDefault(); showCase(clamp(current + d, 0, last));
+    });
+    showCase(Math.min(1, last));
+    const title = root.parentElement.querySelector(".f22-title");
+    const titles = ["SSAM-Gen5 aircraft and the cut of its innermost wing partition",
+                    "Pressure coefficient field around the airfoil"];
 
     // ---------------- timeline ----------------
     const PH = { intro: [0, 2.6], sweep: [2.6, 4.6], glow: [4.6, 5.3], split: [5.3, 7.4], fly: [7.4, 9.9], swap: [9.9, 11.1] };
@@ -200,20 +236,23 @@ window.initF22Viewer = function (THREE) {
       capMat.opacity = 0.9 * g * (1 - sw);
       // split: the outer wing moves outboard and fades out
       const cut = t >= PH.split[0];
-      outer.visible = cut && fade < 1;
+      outer.visible = outerDepth.visible = cut && fade < 1;
       outerMat.opacity = 1 - fade;
-      outerMat.depthWrite = fade < 0.05;
-      bodyMat.clippingPlanes = [];
-      if (cut) { setPlanes(bodyMat, keepLocal, model); setPlanes(outerMat, outerLocal, outerGroup); }
-      // aircraft fades out while the camera reaches the section
+      bodyMat.clippingPlanes = []; bodyDepthMat.clippingPlanes = [];
+      if (cut) {
+        setPlanes(bodyMat, keepLocal, model); setPlanes(bodyDepthMat, keepLocal, model);
+        setPlanes(outerMat, outerLocal, outerGroup); setPlanes(outerDepthMat, outerLocal, outerGroup);
+      }
+      // the aircraft becomes translucent gradually while the camera zooms on the section
       bodyMat.opacity = lerp(1, 0.16, f) * (1 - sw);
       const solid = bodyMat.opacity > 0.999;
       if (bodyMat.transparent === solid) { bodyMat.transparent = !solid; bodyMat.needsUpdate = true; }
-      bodyMat.depthWrite = solid;
-      body.visible = bodyMat.opacity > 0.002;
+      body.visible = bodyDepth.visible = bodyMat.opacity > 0.002;
       // airfoil of the database
       fillMat.opacity = sw; ribbonMat.opacity = sw; fieldMat.opacity = sw;
-      root.classList.toggle("f22-final", t >= PH.swap[0] + 0.4);
+      const final = t >= PH.swap[0] + 0.4;
+      root.classList.toggle("f22-final", final);
+      if (title && title.textContent !== titles[+final]) title.textContent = titles[+final];
       // camera
       const S = sectionPoint();
       const P2 = S.clone().add(new THREE.Vector3(0, 0, 0.3));
@@ -222,7 +261,8 @@ window.initF22Viewer = function (THREE) {
     }
 
     // compile the shaders of the later states now (clipping, transparent aircraft), so that the cut does not stall
-    setPlanes(bodyMat, keepLocal, model); setPlanes(outerMat, outerLocal, outerGroup);
+    setPlanes(bodyMat, keepLocal, model); setPlanes(bodyDepthMat, keepLocal, model);
+    setPlanes(outerMat, outerLocal, outerGroup); setPlanes(outerDepthMat, outerLocal, outerGroup);
     renderer.compile(scene, camera);
     bodyMat.transparent = true; bodyMat.needsUpdate = true; renderer.compile(scene, camera);
     bodyMat.transparent = false; bodyMat.needsUpdate = true;
@@ -237,22 +277,25 @@ window.initF22Viewer = function (THREE) {
     resize();
 
     let t = frozen !== null ? frozen : reduced ? PH.glow[1] : 0;
-    let playing = frozen === null && !reduced, visible = true, last = null;
+    let playing = frozen === null && !reduced, visible = true, lastNow = null;
     new IntersectionObserver((e) => { visible = e.some((x) => x.isIntersecting); }).observe(root);
     const replay = root.querySelector(".f22-replay");
-    replay.textContent = playing ? "Replay" : "Play";
+    // replay: available only when the animation has finished (or is paused at its static frame, reduced motion)
+    if (!playing) replay.setAttribute("aria-label", "Play the animation");
     replay.addEventListener("click", () => {
-      t = 0; playing = true; last = null; replay.textContent = "Replay";
+      t = 0; playing = true; lastNow = null; replay.disabled = true;
+      replay.setAttribute("aria-label", "Replay the animation");
     });
 
     function frame(now) {
       requestAnimationFrame(frame);
-      if (!visible) { last = null; return; }
+      if (!visible) { lastNow = null; return; }
       if (playing) {
-        if (last !== null) t += Math.min(0.05, (now - last) / 1000);
-        last = now;
+        if (lastNow !== null) t += Math.min(0.05, (now - lastNow) / 1000);
+        lastNow = now;
         if (t >= END) { t = END; playing = false; }
       }
+      if (replay.disabled === !playing) replay.disabled = playing;
       apply(t);
       renderer.render(scene, camera);
     }
