@@ -352,10 +352,16 @@ tr:last-child td {
 }
 
 .funding-logo img {
+  display: block;
   width: 100%;
-  max-width: 760px;
   height: auto;
 }
+
+/* acknowledgements: logos across the whole width of the text, all with the same height (each one gets a width
+   proportional to its aspect ratio, --ar = width / height) */
+.funding-row { flex-wrap: nowrap; justify-content: space-between; gap: clamp(16px, 4vw, 40px); }
+.funding-row a { flex: var(--ar) 1 0; min-width: 0; }
+.funding-row img { display: block; width: 100%; max-width: none; max-height: none; height: auto; }
 
 .partner-grid img.svg-logo { height: 56px; max-width: 200px; }
 
