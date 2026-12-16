@@ -1,6 +1,6 @@
 // 3D animation of the Database section: the SSAM-Gen5 aircraft (Giannelis et al., 2023), the cut of its innermost
 // wing partition and the airfoil of the SHARP-Raptor database with the C_p field of three training conditions.
-// Data: src/f22/data.js (scripts/f22/). three.js is imported in index.html, which calls initF22Viewer.
+// Data: src/f22/data.js (docs/_scripts/f22/). three.js is imported in index.html, which calls initF22Viewer.
 // Debugging: ?f22t=<seconds> freezes the animation at that time. The final view is fixed (2D section).
 window.initF22Viewer = function (THREE) {
   "use strict";
@@ -138,7 +138,7 @@ window.initF22Viewer = function (THREE) {
     // outline of the airfoil (uniform light colour)
     for (let i = 0; i < n; i++) rcol.set([0.88, 0.91, 0.95, 0.88, 0.91, 0.95], i * 6);
 
-    // pressure coefficient field of training conditions (scripts/f22/build_field.py), in the plane of the cut
+    // pressure coefficient field of training conditions (docs/_scripts/f22/build_field.py), in the plane of the cut
     const field = data.field, [fx0, fx1, fy0, fy1] = field.extent;
     const fieldMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
     const fieldMesh = new THREE.Mesh(new THREE.PlaneGeometry((fx1 - fx0) * s, (fy1 - fy0) * s), fieldMat);

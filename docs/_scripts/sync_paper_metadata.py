@@ -10,8 +10,8 @@ from the LaTeX source of the paper (\\title, \\author[...]{...} and \\affil[...]
 - the title and author fields of the BibTeX entry of the paper.
 
 Usage:
-    python3 scripts/sync_paper_metadata.py path/to/main.tex            # update docs/index.html
-    python3 scripts/sync_paper_metadata.py path/to/main.tex --check    # only report whether it is up to date
+    python3 docs/_scripts/sync_paper_metadata.py path/to/main.tex            # update docs/index.html
+    python3 docs/_scripts/sync_paper_metadata.py path/to/main.tex --check    # only report whether it is up to date
 
 Only the Python standard library is needed. Commented-out lines of the LaTeX source are ignored.
 """
@@ -22,7 +22,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
-DEFAULT_HTML = Path(__file__).resolve().parent.parent / "docs" / "index.html"
+DEFAULT_HTML = Path(__file__).resolve().parent.parent / "index.html"
 BIBTEX_KEY = "sharpraptor2026"
 
 # LaTeX accent commands -> combining characters
