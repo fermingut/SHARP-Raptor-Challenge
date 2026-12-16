@@ -164,38 +164,55 @@ window.initF22Viewer = function (THREE) {
       caption.innerHTML = `(M<sub>&infin;</sub>, &alpha;) = (${c.mach.toFixed(2)}, ${c.aoa.toFixed(1)}&deg;)` +
                           `<span class="f22-note">training condition</span>`;
       current = k;
-      if (!dragging) slider.value = k;
-      slider.setAttribute("aria-valuetext", c.name);
-      ticks.forEach((b, i) => b.classList.toggle("f22-on", i === k));
+      if (!drag || !drag.moved) place(k);
+      opts.forEach((b, i) => {
+        b.classList.toggle("f22-on", i === k); b.setAttribute("aria-checked", String(i === k)); b.tabIndex = i === k ? 0 : -1;
+      });
       if (window.__f22redraw) window.__f22redraw();
     }
-    // case selector: a thumb that slides over the conditions (it can be dragged, or a condition clicked)
-    const cases = root.querySelector(".f22-cases");
+    // case selector: segmented control whose highlighted pill slides under the names of the conditions; a condition
+    // is chosen by clicking it or by dragging the pill onto it (keyboard: arrow keys)
+    const seg = root.querySelector(".f22-cases");
     const last = af.cases.length - 1;
-    let current = -1, dragging = false;
-    const slider = document.createElement("input");
-    Object.assign(slider, { type: "range", min: 0, max: last, step: 0.01, className: "f22-slider" });
-    slider.setAttribute("aria-label", "Flow condition");
-    const tickRow = document.createElement("div"); tickRow.className = "f22-ticks";
-    const ticks = af.cases.map((c, k) => {
+    let current = -1, drag = null;
+    seg.setAttribute("role", "radiogroup"); seg.setAttribute("aria-label", "Flow condition");
+    seg.style.gridTemplateColumns = `repeat(${last + 1}, 1fr)`;
+    const thumb = document.createElement("span"); thumb.className = "f22-thumb";
+    thumb.style.width = `calc((100% - 6px) / ${last + 1})`;
+    seg.appendChild(thumb);
+    const place = (pos) => { thumb.style.transform = `translateX(${pos * 100}%)`; };
+    const opts = af.cases.map((c, k) => {
       const b = document.createElement("button");
-      b.type = "button"; b.textContent = c.name; b.tabIndex = -1;
-      b.style.left = `calc(9px + (100% - 18px) * ${k / last})`;
+      b.type = "button"; b.textContent = c.name; b.setAttribute("role", "radio");
       b.addEventListener("click", () => showCase(k));
-      tickRow.appendChild(b);
+      seg.appendChild(b);
       return b;
     });
-    cases.append(slider, tickRow);
-    slider.addEventListener("input", () => {
-      dragging = true;
-      const k = Math.round(parseFloat(slider.value));
+    seg.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      const r = seg.getBoundingClientRect();
+      drag = { id: e.pointerId, x0: e.clientX, left: r.left + 3, w: (r.width - 6) / (last + 1), moved: false };
+    });
+    seg.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x0) < 4) return;
+        drag.moved = true; seg.setPointerCapture(e.pointerId); seg.classList.add("f22-dragging");
+      }
+      const pos = clamp((e.clientX - drag.left) / drag.w - 0.5, 0, last);
+      place(pos);
+      const k = Math.round(pos);
       if (k !== current) showCase(k);
     });
-    slider.addEventListener("change", () => { dragging = false; slider.value = current; });
-    slider.addEventListener("keydown", (e) => {
+    const endDrag = () => { if (!drag) return; drag = null; seg.classList.remove("f22-dragging"); place(current); };
+    seg.addEventListener("pointerup", endDrag);
+    seg.addEventListener("pointercancel", endDrag);
+    seg.addEventListener("keydown", (e) => {
       const d = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
       if (d === undefined) return;
-      e.preventDefault(); showCase(clamp(current + d, 0, last));
+      e.preventDefault();
+      const k = clamp(current + d, 0, last);
+      showCase(k); opts[k].focus();
     });
     showCase(Math.min(1, last));
     const title = root.parentElement.querySelector(".f22-title");

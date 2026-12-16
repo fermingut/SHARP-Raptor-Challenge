@@ -657,7 +657,7 @@ tr:last-child td {
   opacity: 0; transition: opacity 0.6s ease; pointer-events: none;
 }
 .f22-colorbar {
-  position: absolute; left: 18px; bottom: 34px; width: 190px;
+  position: absolute; right: 18px; top: 36px; width: 190px;
   color: #c9d0da; font-size: 0.75rem;
   opacity: 0; transition: opacity 0.6s ease; pointer-events: none;
 }
@@ -668,27 +668,34 @@ tr:last-child td {
 .f22-zero { transform: translateX(-50%); }
 .f22-label { position: absolute; left: 50%; transform: translateX(-50%); top: -20px; font-weight: 600; }
 .f22-buttons { position: absolute; right: 14px; bottom: 14px; display: flex; gap: 14px; align-items: flex-end; }
-.f22-cases { position: relative; width: 250px; padding: 0 30px; opacity: 0; pointer-events: none; transition: opacity 0.6s ease; }
 .f22-viewer.f22-final .f22-caption,
 .f22-viewer.f22-final .f22-colorbar,
 .f22-viewer.f22-final .f22-cases { opacity: 1; }
 .f22-viewer.f22-final .f22-cases { pointer-events: auto; }
-/* case selector: range input whose thumb slides over the three conditions */
-.f22-slider { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 18px; margin: 0; background: transparent; cursor: pointer; }
-.f22-slider::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.18); }
-.f22-slider::-moz-range-track { height: 6px; border-radius: 3px; background: rgba(255,255,255,0.18); }
-.f22-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%;
-  background: var(--accent); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
-.f22-slider::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
-.f22-slider:focus-visible { outline: 2px solid rgba(255,255,255,0.5); outline-offset: 4px; border-radius: 4px; }
-.f22-ticks { position: relative; height: 22px; margin-top: 6px; }
-.f22-ticks button {
-  position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap;
-  font: inherit; font-size: 0.76rem; font-weight: 600; padding: 2px 4px; cursor: pointer;
-  color: #9aa4b2; background: none; border: 0;
+/* case selector: segmented control (pill sliding under the names of the conditions) */
+.f22-cases {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: grid; width: 330px; padding: 3px; border-radius: 999px;
+  background: rgba(14,17,23,0.55); border: 1px solid rgba(255,255,255,0.16);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  opacity: 0; pointer-events: none; transition: opacity 0.6s ease;
 }
-.f22-ticks button:hover { color: #e8ecf2; }
-.f22-ticks button.f22-on { color: var(--accent); }
+.f22-thumb {
+  position: absolute; top: 3px; bottom: 3px; left: 3px; border-radius: 999px;
+  background: var(--accent); box-shadow: 0 1px 6px rgba(0,0,0,0.35);
+  transition: transform 0.28s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.f22-cases.f22-dragging .f22-thumb { transition: none; }
+.f22-cases button {
+  position: relative; z-index: 1; padding: 7px 0; cursor: pointer;
+  font: inherit; font-size: 0.8rem; font-weight: 600; color: #c9d0da;
+  background: none; border: 0; border-radius: 999px; transition: color 0.2s ease;
+}
+.f22-cases button:hover { color: #fff; }
+.f22-cases button.f22-on { color: #fff; }
+.f22-cases button:focus-visible { outline: 2px solid rgba(255,255,255,0.6); outline-offset: -3px; }
+.f22-cases.f22-dragging, .f22-cases.f22-dragging button { cursor: grabbing; }
 .f22-replay {
   display: none; width: 34px; height: 34px; padding: 0; border-radius: 50%; cursor: pointer;
   align-items: center; justify-content: center;
@@ -708,7 +715,7 @@ tr:last-child td {
 .f22-figure figcaption { margin-top: 10px; font-size: 0.85rem; line-height: 1.5; color: var(--ink-soft); text-align: left; }
 @media (max-width: 600px) {
   .f22-viewer { height: 320px; }
-  .f22-colorbar { width: 130px; bottom: 88px; }
-  .f22-cases { width: 214px; padding: 0 34px; }
-  .f22-ticks button { font-size: 0.7rem; }
+  .f22-colorbar { width: 120px; top: 34px; }
+  .f22-cases { width: 250px; }
+  .f22-cases button { font-size: 0.72rem; }
 }
