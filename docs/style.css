@@ -634,4 +634,7 @@ tr:last-child td {
   color: var(--family-colour);
   background: color-mix(in srgb, var(--family-colour) 12%, transparent);
 }
-#results h3 { text-align: left; max-width: var(--content-width); }
+.tag-participant { --family-colour: #1f9d6b; }
+.tag-example { --family-colour: #9aa0a8; }
+.results-table .source { color: var(--ink-soft); font-size: 0.82rem; white-space: nowrap; }
+.results-table tr.row-participant td { font-weight: 600; }
