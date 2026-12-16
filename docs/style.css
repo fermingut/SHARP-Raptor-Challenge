@@ -619,3 +619,19 @@ tr:last-child td {
 @media (prefers-reduced-motion: reduce) {
   .section-chevron { transition: none; }
 }
+
+/* ============ RESULTS ============ */
+.section h3 + .table-desc { margin-top: -4px; }
+.results-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.results-table td:first-child, .results-table th:first-child { width: 64px; }
+
+.family-tag {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--family-colour);
+  background: color-mix(in srgb, var(--family-colour) 12%, transparent);
+}
+#results h3 { text-align: left; max-width: var(--content-width); }

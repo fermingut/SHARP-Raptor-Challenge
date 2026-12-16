@@ -15,3 +15,17 @@ python3 scripts/sync_paper_metadata.py path/to/paper/main.tex --check  # only ch
 
 The script rewrites the blocks between the `<!-- BEGIN paper:... -->` / `<!-- END paper:... -->` markers of
 `docs/index.html` and the title and author fields of the BibTeX entry of the paper. Do not edit those blocks by hand.
+
+### Kaggle leaderboard
+
+The Results section shows the public leaderboard of the Kaggle competition, stored in `docs/src/leaderboard.js`.
+The GitHub Action `.github/workflows/leaderboard.yml` updates it every day at 05:17 UTC (or on demand from the
+Actions tab, "Update Kaggle leaderboard" → "Run workflow") with `scripts/update_leaderboard.py`, and commits it to
+`main` only when the leaderboard has changed. It needs the repository secret `KAGGLE_API_TOKEN` (an API token of
+the Kaggle settings page; the legacy `KAGGLE_USERNAME` + `KAGGLE_KEY` pair also works). To update it by hand:
+
+```bash
+pip install kaggle
+KAGGLE_API_TOKEN=... python3 scripts/update_leaderboard.py         # download from Kaggle
+python3 scripts/update_leaderboard.py --csv leaderboard.csv        # or use a CSV downloaded from Kaggle
+```

@@ -210,9 +210,41 @@
 
     <section id="results" class="section section-alt">
       <h2>Results</h2>
-      <p class="placeholder">
-        Baseline performance benchmarks and Kaggle leaderboard snapshots will be published here upon the official launch of the challenge. Stay tuned!
+      <p>
+        Models are ranked by their RMSE on the C<sub>p</sub> of the 56 test conditions. The leaderboard below is taken from Kaggle once a day; the baselines of the paper are given as a reference.
       </p>
+
+      <h3>Kaggle leaderboard</h3>
+      <p class="table-desc" id="leaderboard-desc">
+        Public leaderboard of the <a href="https://www.kaggle.com/competitions/sharp-raptor-challenge/leaderboard" target="_blank" rel="noopener">Kaggle competition</a>.
+      </p>
+      <div class="table-container" id="leaderboard">
+        <p class="placeholder">The leaderboard will appear here once the first submissions are received.</p>
+      </div>
+
+      <h3>Baselines</h3>
+      <p class="table-desc">
+        Test metrics of the ten baseline regressors of the paper. For the neural networks, mean &plusmn; standard deviation over five runs with different seeds; the classical methods are deterministic.
+      </p>
+      <div class="table-container">
+        <table class="results-table">
+          <thead>
+            <tr><th class="num">Rank</th><th>Model</th><th>Family</th><th class="num">RMSE (&times;10<sup>&minus;3</sup>)</th><th class="num">MAE (&times;10<sup>&minus;3</sup>)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">1</td><td>KAN</td><td><span class="family-tag family-pointwise">Pointwise</span></td><td class="num">3.52 ± 0.40</td><td class="num">1.44 ± 0.17</td></tr>
+            <tr><td class="num">2</td><td>MLPG</td><td><span class="family-tag family-pointwise">Pointwise</span></td><td class="num">3.68 ± 0.39</td><td class="num">1.88 ± 0.08</td></tr>
+            <tr><td class="num">3</td><td>MLP</td><td><span class="family-tag family-pointwise">Pointwise</span></td><td class="num">3.96 ± 0.14</td><td class="num">1.76 ± 0.08</td></tr>
+            <tr><td class="num">4</td><td>DiT</td><td><span class="family-tag family-global">Global</span></td><td class="num">6.52 ± 1.83</td><td class="num">2.91 ± 0.29</td></tr>
+            <tr><td class="num">5</td><td>GUNET</td><td><span class="family-tag family-global">Global</span></td><td class="num">8.69 ± 1.04</td><td class="num">3.14 ± 0.60</td></tr>
+            <tr><td class="num">6</td><td>Isomap+RBF</td><td><span class="family-tag family-classical">Classical</span></td><td class="num">9.28</td><td class="num">3.98</td></tr>
+            <tr><td class="num">7</td><td>RBF</td><td><span class="family-tag family-classical">Classical</span></td><td class="num">10.37</td><td class="num">2.70</td></tr>
+            <tr><td class="num">8</td><td>POD+RBF</td><td><span class="family-tag family-classical">Classical</span></td><td class="num">10.37</td><td class="num">2.77</td></tr>
+            <tr><td class="num">9</td><td>Linear</td><td><span class="family-tag family-classical">Classical</span></td><td class="num">24.83</td><td class="num">7.73</td></tr>
+            <tr><td class="num">10</td><td><em>k</em>-NN</td><td><span class="family-tag family-classical">Classical</span></td><td class="num">28.56</td><td class="num">13.71</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section id="bibtex" class="section">
@@ -330,6 +362,30 @@
       <a href="https://www.kaggle.com/competitions/sharp-raptor-challenge" target="_blank" rel="noopener">Leaderboard</a>
     </p>
   </footer>
+
+  <script src="src/leaderboard.js"></script>
+  <script>
+    // Results: Kaggle leaderboard from src/leaderboard.js (updated daily by a GitHub Action)
+    (function () {
+      const data = window.LEADERBOARD;
+      if (!data || !data.entries || data.entries.length === 0) return;
+      const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+      const hasEntries = data.entries.some((e) => e.entries !== undefined);
+      const hasDate = data.entries.some((e) => e.date !== undefined);
+      const rows = data.entries.map((e) => "<tr>" +
+        `<td class="num">${e.rank}</td><td>${esc(e.team)}</td>` +
+        `<td class="num">${Number(e.score).toPrecision(4)}</td>` +
+        (hasEntries ? `<td class="num">${e.entries ?? ""}</td>` : "") +
+        (hasDate ? `<td class="num">${esc(e.date ?? "")}</td>` : "") + "</tr>").join("");
+      document.getElementById("leaderboard").innerHTML =
+        '<table class="results-table"><thead><tr><th class="num">Rank</th><th>Team</th><th class="num">Score (RMSE)</th>' +
+        (hasEntries ? '<th class="num">Entries</th>' : "") + (hasDate ? '<th class="num">Last submission</th>' : "") +
+        `</tr></thead><tbody>${rows}</tbody></table>`;
+      if (data.updated) {
+        document.getElementById("leaderboard-desc").insertAdjacentHTML("beforeend", ` Last updated on ${esc(data.updated)}.`);
+      }
+    })();
+  </script>
 
   <script>
     // Sections: every section can be collapsed and expanded from its title; all start expanded.
