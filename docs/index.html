@@ -539,9 +539,12 @@
       function update() {
         frame = 0;
         band.classList.toggle("is-stuck", sentinel.getBoundingClientRect().top < 0);
-        titles.forEach((h) => h.classList.toggle("is-stuck", h.getBoundingClientRect().top <= bandH + 0.5));
+        // 2 px of tolerance: with browser zoom or fractional pixel ratios the positions are not whole pixels
+        titles.forEach((h) => h.classList.toggle("is-stuck", h.getBoundingClientRect().top <= bandH + 2));
       }
-      window.addEventListener("scroll", () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+      window.addEventListener("scroll", schedule, { passive: true });
+      new ResizeObserver(schedule).observe(document.body);   // the page changes height without scrolling
       update();
     })();
 
