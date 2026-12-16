@@ -27,7 +27,8 @@ jobs:
           python-version: "3.12"
 
       - name: Install the Kaggle API
-        run: pip install --quiet kaggle
+        # six: used by the kaggle package (2.2.5) but missing from its dependencies
+        run: pip install --quiet kaggle six
 
       - name: Download the leaderboard
         env:

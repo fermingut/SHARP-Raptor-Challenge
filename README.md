@@ -25,7 +25,7 @@ Actions tab, "update-kaggle-leaderboard" → "Run workflow") with `scripts/updat
 the Kaggle settings page; the legacy `KAGGLE_USERNAME` + `KAGGLE_KEY` pair also works). To update it by hand:
 
 ```bash
-pip install kaggle
+pip install kaggle six
 KAGGLE_API_TOKEN=... python3 scripts/update_leaderboard.py         # download from Kaggle
 python3 scripts/update_leaderboard.py --csv leaderboard.csv        # or use a CSV downloaded from Kaggle
 ```
