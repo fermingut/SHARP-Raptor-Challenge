@@ -2,7 +2,7 @@
 # It downloads the public leaderboard, rewrites docs/src/leaderboard.js if it has changed and
 # commits it to main, which republishes the GitHub Pages site.
 # Needs the repository secret KAGGLE_API_TOKEN (or the legacy KAGGLE_USERNAME + KAGGLE_KEY).
-name: Update Kaggle leaderboard
+name: update-kaggle-leaderboard
 
 on:
   schedule:
