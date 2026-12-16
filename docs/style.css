@@ -411,10 +411,14 @@ tr:last-child td {
 }
 .section-body { padding-bottom: 56px; }
 .section:not(:has(.section-body)) { padding-bottom: 56px; }   /* without JavaScript */
+/* pinned title: a dark hairline with a soft shadow below it, drawn just outside the title (the clipping area grows
+   to include it, so that the line is never cut at fractional pixel positions or zoom levels) */
 .section > h2::after {
-  content: ""; position: absolute; left: -100vmax; right: -100vmax; bottom: 0; height: 1px;
-  background: var(--line); opacity: 0; transition: opacity 0.2s ease;
+  content: ""; position: absolute; left: -100vmax; right: -100vmax; bottom: -6px; height: 6px;
+  background: linear-gradient(to bottom, rgba(20,22,26,0.18) 0, rgba(20,22,26,0.18) 1px, rgba(20,22,26,0.07) 1px, rgba(20,22,26,0) 100%);
+  opacity: 0; transition: opacity 0.2s ease;
 }
+.section > h2.is-stuck { clip-path: inset(0 -100vmax -6px); }
 .section > h2.is-stuck::after { opacity: 1; }
 @media (max-width: 600px) {
   .section-body { padding-bottom: 40px; }
