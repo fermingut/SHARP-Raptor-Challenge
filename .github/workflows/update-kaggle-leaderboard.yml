@@ -6,7 +6,7 @@ name: update-kaggle-leaderboard
 
 on:
   schedule:
-    - cron: "0 23 * * *"    # every day at 23:00 UTC = 00:00 in Madrid (CET; 01:00 in summer, CEST)
+    - cron: "0 0 * * *"     # every day at 00:00 UTC
   workflow_dispatch:        # "Run workflow" button in the Actions tab
 
 permissions:
