@@ -6,35 +6,35 @@ window.LEADERBOARD = {
   "updated": "2026-12-16",
   "entries": [
     {
-      "rank": 0,
+      "rank": 1,
       "team": "KAN",
       "score": 0.00366,
       "date": "2026-12-02",
       "entries": 1
     },
     {
-      "rank": 0,
+      "rank": 2,
       "team": "MLP Vanilla",
       "score": 0.00396,
       "date": "2026-12-01",
       "entries": 1
     },
     {
-      "rank": 0,
+      "rank": 3,
       "team": "Diffusion model",
       "score": 0.00671,
       "date": "2026-12-01",
       "entries": 1
     },
     {
-      "rank": 0,
+      "rank": 4,
       "team": "XGBoost tutorial",
       "score": 0.05218,
       "date": "2026-11-26",
       "entries": 1
     },
     {
-      "rank": 0,
+      "rank": 5,
       "team": "All zeros sample submission",
       "score": 0.31597,
       "date": "2026-11-26",
