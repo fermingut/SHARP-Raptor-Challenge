@@ -127,7 +127,7 @@
           <p class="f22-fallback">The 3D view needs JavaScript and WebGL.</p>
         </div>
         <figcaption>
-          The airfoil of the database is the section of the innermost wing partition of the SSAM-Gen5, an open-source generic model of a fifth-generation aircraft based on the F-22 Raptor (<a href="https://doi.org/10.3390/aerospace10090746" target="_blank" rel="noopener">Giannelis et al., 2023</a>). At the end of the animation, drag to rotate the view and choose a flow condition to see its C<sub>p</sub>.
+          The airfoil of the database is the section of the innermost wing partition of the SSAM-Gen5, an open-source generic model of a fifth-generation aircraft based on the F-22 Raptor (<a href="https://doi.org/10.3390/aerospace10090746" target="_blank" rel="noopener">Giannelis et al., 2023</a>). At the end of the animation, choose a flow condition to see the pressure coefficient field around the airfoil (three conditions of the training set).
         </figcaption>
       </figure>
       <p>
@@ -460,13 +460,12 @@
 
   <script src="src/f22/viewer.js"></script>
   <script type="importmap">
-    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-                   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
   </script>
   <script type="module">
     // three.js for the 3D animation of the Database section (src/f22/viewer.js)
-    Promise.all([import("three"), import("three/addons/controls/OrbitControls.js")])
-      .then(([THREE, addons]) => window.initF22Viewer(THREE, addons.OrbitControls))
+    import("three")
+      .then((THREE) => window.initF22Viewer(THREE))
       .catch(() => document.getElementById("f22-viewer").classList.add("f22-failed"));
   </script>
 

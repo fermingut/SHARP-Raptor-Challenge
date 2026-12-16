@@ -1,8 +1,8 @@
 // 3D animation of the Database section: the SSAM-Gen5 aircraft (Giannelis et al., 2023), the cut of its innermost
-// wing partition and the airfoil of the SHARP-Raptor database coloured by C_p.
+// wing partition and the airfoil of the SHARP-Raptor database with the C_p field of three training conditions.
 // Data: src/f22/data.js (scripts/f22/). three.js is imported in index.html, which calls initF22Viewer.
-// Debugging: ?f22t=<seconds> freezes the animation at that time.
-window.initF22Viewer = function (THREE, OrbitControls) {
+// Debugging: ?f22t=<seconds> freezes the animation at that time. The final view is fixed (2D section).
+window.initF22Viewer = function (THREE) {
   "use strict";
   const root = document.getElementById("f22-viewer");
   if (!root) return;
@@ -103,13 +103,13 @@ window.initF22Viewer = function (THREE, OrbitControls) {
     const xmin = Math.min(...af.x), xmax = Math.max(...af.x), s = chord / (xmax - xmin);
     const P = af.x.map((x, i) => [le + (x - xmin) * s, af.y[i] * s]);
     const yA = Y - 0.0015;
-    const fillMat = new THREE.MeshBasicMaterial({ color: 0x3a414d, transparent: true, opacity: 0, side: THREE.DoubleSide });
+    const fillMat = new THREE.MeshBasicMaterial({ color: 0x0f1218, transparent: true, opacity: 0, side: THREE.DoubleSide });
     const fill = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(P.map(([x, z]) => new THREE.Vector2(x, z)))), fillMat);
     fill.rotation.x = Math.PI / 2; fill.position.y = yA; fill.renderOrder = 4; model.add(fill);
 
     let area = 0;
     for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; area += a[0] * b[1] - b[0] * a[1]; }
-    const sgn = area > 0 ? 1 : -1, w = 0.014 * chord, n = P.length;
+    const sgn = area > 0 ? 1 : -1, w = 0.005 * chord, n = P.length;
     const rpos = new Float32Array(n * 2 * 3), rcol = new Float32Array(n * 2 * 3), rind = [];
     for (let i = 0; i < n; i++) {
       const a = P[(i - 1 + n) % n], b = P[(i + 1) % n];
@@ -126,30 +126,36 @@ window.initF22Viewer = function (THREE, OrbitControls) {
     const ribbonMat = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0, side: THREE.DoubleSide });
     const ribbon = new THREE.Mesh(rgeo, ribbonMat); ribbon.renderOrder = 4; model.add(ribbon);
 
-    // diverging colour map: suction (C_p < 0) blue, C_p = 0 white, compression red
-    const cBlue = new THREE.Color(0x2f62d8), cWhite = new THREE.Color(0xf2f2f2), cRed = new THREE.Color(0xe2431c);
+    // outline of the airfoil (uniform light colour)
+    for (let i = 0; i < n; i++) rcol.set([0.88, 0.91, 0.95, 0.88, 0.91, 0.95], i * 6);
+
+    // pressure coefficient field of training conditions (scripts/f22/build_field.py), in the plane of the cut
+    const field = data.field, [fx0, fx1, fy0, fy1] = field.extent;
+    const fieldMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
+    const fieldMesh = new THREE.Mesh(new THREE.PlaneGeometry((fx1 - fx0) * s, (fy1 - fy0) * s), fieldMat);
+    fieldMesh.rotation.x = Math.PI / 2;
+    fieldMesh.position.set(le + ((fx0 + fx1) / 2 - xmin) * s, Y - 0.0006, ((fy0 + fy1) / 2) * s);
+    fieldMesh.renderOrder = 3; model.add(fieldMesh);
+    const loader = new THREE.TextureLoader();
+    const textures = field.cases.map((fc) => {
+      const tex = loader.load(fc.image, () => { fieldMat.needsUpdate = true; if (window.__f22redraw) window.__f22redraw(); });
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    });
+
     const caption = root.querySelector(".f22-caption");
     const bar = root.querySelector(".f22-bar");
     function showCase(k) {
-      const c = af.cases[k], cp = c.cp;
-      const sorted = [...cp].sort((a, b) => a - b);
-      const lo = Math.min(-0.05, sorted[Math.floor(0.01 * sorted.length)]);
-      const hi = Math.max(0.05, sorted[Math.ceil(0.99 * sorted.length) - 1]);
-      const col = new THREE.Color();
-      for (let i = 0; i < n; i++) {
-        const v = cp[i];
-        if (v < 0) col.copy(cWhite).lerp(cBlue, clamp(v / lo, 0, 1));
-        else col.copy(cWhite).lerp(cRed, clamp(v / hi, 0, 1));
-        rcol.set([col.r, col.g, col.b, col.r, col.g, col.b], i * 6);
-      }
-      rgeo.attributes.color.needsUpdate = true;
-      const zero = (100 * -lo) / (hi - lo);
-      bar.style.background = `linear-gradient(to right, #2f62d8 0%, #f2f2f2 ${zero}%, #e2431c 100%)`;
-      root.querySelector(".f22-min").textContent = lo.toFixed(1);
-      root.querySelector(".f22-max").textContent = hi.toFixed(1);
-      const z = root.querySelector(".f22-zero"); z.style.left = zero + "%";
-      caption.innerHTML = `SHARP-Raptor airfoil &middot; ${c.name}: M<sub>&infin;</sub> = ${c.mach.toFixed(2)}, &alpha; = ${c.aoa.toFixed(1)}&deg;`;
-      root.querySelectorAll(".f22-case").forEach((b, i) => b.setAttribute("aria-pressed", String(i === k)));
+      const c = af.cases[k], fc = field.cases[k];
+      fieldMat.map = textures[k]; fieldMat.needsUpdate = true;
+      bar.style.background = fc.gradient;
+      root.querySelector(".f22-min").textContent = fc.lo.toFixed(1);
+      root.querySelector(".f22-max").textContent = fc.hi.toFixed(1);
+      root.querySelector(".f22-zero").style.left = (100 * -fc.lo) / (fc.hi - fc.lo) + "%";
+      caption.innerHTML = `Pressure coefficient field &middot; ${c.name}: M<sub>&infin;</sub> = ${c.mach.toFixed(2)}, ` +
+                          `&alpha; = ${c.aoa.toFixed(1)}&deg; <span class="f22-note">(training condition)</span>`;
+      root.querySelectorAll(".f22-case").forEach((btn, i) => btn.setAttribute("aria-pressed", String(i === k)));
+      if (window.__f22redraw) window.__f22redraw();
     }
     const cases = root.querySelector(".f22-cases");
     af.cases.forEach((c, k) => {
@@ -169,9 +175,6 @@ window.initF22Viewer = function (THREE, OrbitControls) {
     const P0 = new THREE.Vector3(-1.3, 0.62, 1.15), P1 = new THREE.Vector3(-0.6, 0.4, 0.74);
     const sectionPoint = () => model.localToWorld(new THREE.Vector3((le + te) / 2, Y, 0));
 
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true; controls.enabled = false; controls.enablePan = false;
-    controls.minDistance = 0.12; controls.maxDistance = 2.5;
 
     function setPlanes(mat, locals, group) {
       mat.clippingPlanes = locals.map((p) => p.clone().applyMatrix4(group.matrixWorld));
@@ -186,7 +189,7 @@ window.initF22Viewer = function (THREE, OrbitControls) {
       scene.updateMatrixWorld(true);              // clipping planes and camera need the current matrices
       // cutting plane: from the wing tip to the station
       cutter.position.set(0.47, lerp(-0.29, Y, b), 0);
-      planeMat.opacity = 0.26 * clamp(u(t, [PH.sweep[0], PH.sweep[0] + 0.4]), 0, 1) * (1 - sp);
+      planeMat.opacity = 0.26 * clamp(u(t, [PH.sweep[0], PH.sweep[0] + 0.4]), 0, 1) * (1 - u(t, [PH.glow[0] + 0.2, PH.glow[1]]));
       edgeMat.opacity = planeMat.opacity * 3;
       // section outline and cap
       tubeMat.opacity = g * (1 - sw);
@@ -205,16 +208,13 @@ window.initF22Viewer = function (THREE, OrbitControls) {
       bodyMat.depthWrite = solid;
       body.visible = bodyMat.opacity > 0.002;
       // airfoil of the database
-      fillMat.opacity = sw; ribbonMat.opacity = sw;
+      fillMat.opacity = sw; ribbonMat.opacity = sw; fieldMat.opacity = sw;
       root.classList.toggle("f22-final", t >= PH.swap[0] + 0.4);
       // camera
-      if (!controls.enabled) {
-        const S = sectionPoint();
-        const P2 = S.clone().add(new THREE.Vector3(0, 0, 0.3));
-        const pos = t < PH.fly[0] ? P0.clone().lerp(P1, a) : P1.clone().lerp(P2, f);
-        const tgt = target0.clone().lerp(S, f);
-        camera.position.copy(pos); camera.lookAt(tgt); controls.target.copy(tgt);
-      }
+      const S = sectionPoint();
+      const P2 = S.clone().add(new THREE.Vector3(0, 0, 0.3));
+      camera.position.copy(t < PH.fly[0] ? P0.clone().lerp(P1, a) : P1.clone().lerp(P2, f));
+      camera.lookAt(target0.clone().lerp(S, f));
     }
 
     function resize() {
@@ -232,7 +232,7 @@ window.initF22Viewer = function (THREE, OrbitControls) {
     const replay = root.querySelector(".f22-replay");
     replay.textContent = playing ? "Replay" : "Play";
     replay.addEventListener("click", () => {
-      t = 0; playing = true; last = null; controls.enabled = false; replay.textContent = "Replay";
+      t = 0; playing = true; last = null; replay.textContent = "Replay";
     });
 
     function frame(now) {
@@ -241,14 +241,13 @@ window.initF22Viewer = function (THREE, OrbitControls) {
       if (playing) {
         if (last !== null) t += Math.min(0.05, (now - last) / 1000);
         last = now;
-        if (t >= END) { t = END; playing = false; controls.enabled = true; }
+        if (t >= END) { t = END; playing = false; }
       }
       apply(t);
-      if (controls.enabled) controls.update();
       renderer.render(scene, camera);
     }
-    if (frozen !== null && frozen >= END) controls.enabled = false;
     root.classList.add("f22-ready");
+    window.__f22redraw = () => { apply(t); renderer.render(scene, camera); };
     apply(t); renderer.render(scene, camera);   // first frame at once
     requestAnimationFrame(frame);
   }
