@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Pressure field around the airfoil for the 3D animation of the website (training conditions only).
 
-Inputs (raw little-endian float64, extracted from the field database TIFON_field_stage_1.h5 with h5dump):
+Inputs (raw little-endian float64, extracted from the volume database CADGroup_4_stage_1.h5 (rans5) with h5dump):
     field_xyz.bin          /DATASET/xyz (N x 3; mid-span plane, z vertical)
     field_p_<k>.bin        /DATASET/FIELDS/AugState_PressureEffective/value[:, k]   (N), one per case
 and airfoil.json (build_airfoil.py), whose cases must be the same, in the same order, as --cases.
-    h5dump -d /DATASET/xyz -b LE -o field_xyz.bin TIFON_field_stage_1.h5
+    h5dump -d /DATASET/xyz -b LE -o field_xyz.bin CADGroup_4_stage_1.h5
     h5dump -d /DATASET/FIELDS/AugState_PressureEffective/value -s "0,<k>" -c "<N>,1" -b LE -o field_p_<k>.bin ...
 
 For each case, C_p = (p - p_inf) / (0.5 gamma p_inf M^2), with p_inf the median pressure upstream (x < LE - 2.5 c),
@@ -13,7 +13,7 @@ is interpolated on a regular grid around the airfoil and drawn with the colour m
 the inside of the airfoil is transparent and the image fades out towards its borders.
 Output: field.json with, per case, a WebP image (base64) and its extent in airfoil coordinates.
 
-Needs numpy, scipy, matplotlib and Pillow.   Usage: python3 build_field.py --cases 223 152 0
+Needs numpy, scipy, matplotlib and Pillow.   Usage: python3 build_field.py --cases 158 164 0
 """
 import argparse, base64, io, json
 import numpy as np

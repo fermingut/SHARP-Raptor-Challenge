@@ -42,7 +42,7 @@ database with `h5dump`). Its data, `docs/src/f22/data.js`, are generated with th
 ```bash
 python3 scripts/f22/build_aircraft.py ssam.h5            # numpy, h5py, vtk: aircraft.bin + section.json
 python3 scripts/f22/build_airfoil.py <kaggle data dir>   # standard library: airfoil.json (3 training conditions)
-python3 scripts/f22/build_field.py --cases 223 152 0     # numpy, scipy, matplotlib, Pillow: field.json (C_p field)
+python3 scripts/f22/build_field.py --cases 158 164 0     # numpy, scipy, matplotlib, Pillow: field.json (C_p field)
 python3 scripts/f22/pack_data.py <dir with the four files>
 ```
 
