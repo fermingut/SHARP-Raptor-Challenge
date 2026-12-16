@@ -733,3 +733,45 @@ tr:last-child td {
   .db-stats { grid-template-columns: repeat(2, 1fr); }
   .db-stat:last-child { grid-column: span 2; }
 }
+
+/* Database: explorer window with a segmented selector (sliding pill) and one panel per topic */
+.db-explorer {
+  max-width: var(--content-width); margin: 8px auto 28px; padding: 18px 24px 24px;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+}
+.db-tabs {
+  position: relative; display: grid; grid-template-columns: repeat(5, 1fr); margin-bottom: 20px; padding: 4px;
+  border-radius: 999px; background: var(--bg-alt); border: 1px solid var(--line);
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.db-explorer:not(.db-js) .db-tabs { display: none; }
+.db-pill {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 8px) / 5); border-radius: 999px;
+  background: var(--accent); box-shadow: 0 1px 6px rgba(199,90,0,0.35);
+  transition: transform 0.3s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.db-tabs.db-dragging .db-pill { transition: none; }
+.db-tabs.db-dragging, .db-tabs.db-dragging button { cursor: grabbing; }
+.db-tabs button {
+  position: relative; z-index: 1; padding: 8px 4px; border: 0; border-radius: 999px; cursor: pointer; white-space: nowrap;
+  font: inherit; font-size: 0.86rem; font-weight: 600; color: var(--ink-soft); background: none; transition: color 0.2s ease;
+}
+.db-tabs button:hover { color: var(--ink); }
+.db-tabs button[aria-selected="true"] { color: #fff; }
+.db-tabs button:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+.db-short { display: none; }
+.db-explorer.db-js .db-panel > h3 { display: none; }
+.db-explorer.db-js .db-panel { animation: db-fade 0.35s ease; }
+.db-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 6px; }
+.db-panel > p:first-of-type { margin-top: 0; }
+.db-explorer .db-figure { margin: 18px auto 4px; }
+.db-explorer .db-figure img { border-radius: 0; }
+.db-explorer .table-container { margin: 12px 0 18px; }
+@keyframes db-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .db-explorer.db-js .db-panel { animation: none; } .db-pill { transition: none; } }
+@media (max-width: 700px) {
+  .db-explorer { padding: 14px 14px 18px; }
+  .db-long { display: none; }
+  .db-short { display: inline; }
+  .db-tabs button { font-size: 0.76rem; padding: 7px 2px; }
+}
