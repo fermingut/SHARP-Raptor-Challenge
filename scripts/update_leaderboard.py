@@ -89,9 +89,19 @@ def parse(text, top):
 
     entries = []
     for i, row in enumerate(rows[:top]):
-        entry = {"rank": int(row[rank]) if rank and row[rank] else i + 1,
+        value = float(row[score])
+        # the Rank column of the Kaggle CSV may be empty or 0: then the rank is the position in
+        # the (already sorted) leaderboard, with equal scores sharing the same rank
+        given = int(float(row[rank])) if rank and row[rank].strip() else 0
+        if given > 0:
+            position = given
+        elif entries and entries[-1]["score"] == value:
+            position = entries[-1]["rank"]
+        else:
+            position = i + 1
+        entry = {"rank": position,
                  "team": row[team].strip(),
-                 "score": float(row[score])}
+                 "score": value}
         if date and row[date]:
             entry["date"] = row[date][:10]
         if count and row[count]:
@@ -135,7 +145,7 @@ def main():
             "entries": entries}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(HEADER + PREFIX + json.dumps(data, indent=2, ensure_ascii=False) + ";\n", encoding="utf-8")
-    print(f"Leaderboard written to {args.out.relative_to(ROOT)} ({len(entries)} teams)")
+    print(f"Leaderboard written to {args.out} ({len(entries)} teams)")
     return 0
 
 
