@@ -43,7 +43,7 @@ database with `h5dump`). Its data, `docs/src/f22/data.js`, are generated with th
 python3 scripts/f22/build_aircraft.py ssam.h5            # numpy, h5py, vtk: aircraft.bin + section.json
 python3 scripts/f22/build_airfoil.py <kaggle data dir>   # standard library: airfoil.json (3 training conditions)
 python3 scripts/f22/build_field.py --cases 158 164 0     # numpy, scipy, matplotlib, Pillow: field.json (C_p field)
-python3 scripts/f22/pack_data.py <dir with the four files>
+python3 scripts/f22/pack_data.py <dir with the four files>   # also after editing viewer.js (updates ?v= in index.html)
 ```
 
 Add `?f22t=<seconds>` to the URL of the page to freeze the animation at a given time.
