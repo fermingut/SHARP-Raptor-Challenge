@@ -98,17 +98,18 @@ sup { font-size: 0.65em; }
 
 .logos img {
   display: block;
-  height: 46px;          /* same height for every header logo; the width follows the aspect ratio */
+  /* each logo fits in the same box (as the TIFON partner logos): wide logos are limited by
+     the width and compact ones by the height, so that all of them look of a similar size */
   width: auto;
-  max-width: none;
+  height: auto;
+  max-height: 42px;
+  max-width: 125px;
   filter: grayscale(1) brightness(1.8);
   opacity: 0.85;
   transition: opacity 0.15s ease;
 }
 
 .logos img:hover { opacity: 1; }
-
-.logos-small img { height: 30px; }
 
 /* ============ BUTTONS ============ */
 .link-row {
@@ -525,9 +526,9 @@ tr:last-child td {
 .section .method-row p,
 .section .table-desc { text-align: left; hyphens: manual; }
 
-/* small screens: header logos a bit lower so that they fit */
+/* small screens: a slightly smaller box for the header logos */
 @media (max-width: 600px) {
-  .logos img { height: 40px; }
+  .logos img { max-height: 36px; max-width: 105px; }
 }
 
 /* ============ TIFON PARTNERS: SCROLLING LOGOS ============ */
