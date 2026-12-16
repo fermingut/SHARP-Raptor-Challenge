@@ -719,3 +719,17 @@ tr:last-child td {
   .f22-cases { width: 250px; }
   .f22-cases button { font-size: 0.72rem; }
 }
+
+/* ============ DATABASE: key figures, files and split figure ============ */
+.db-stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; max-width: var(--content-width); margin: 6px auto 28px; }
+.db-stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 8px; text-align: center; }
+.db-stat strong { display: block; font-size: 1.25rem; line-height: 1.2; color: var(--accent-dark); white-space: nowrap; }
+.db-stat span { display: block; margin-top: 4px; font-size: 0.78rem; line-height: 1.3; color: var(--ink-soft); }
+.db-files td:first-child { white-space: nowrap; }
+.db-figure { max-width: var(--content-width); margin: 8px auto 28px; }
+.db-figure img { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
+.db-figure figcaption { margin-top: 8px; font-size: 0.85rem; line-height: 1.5; color: var(--ink-soft); text-align: left; }
+@media (max-width: 700px) {
+  .db-stats { grid-template-columns: repeat(2, 1fr); }
+  .db-stat:last-child { grid-column: span 2; }
+}
