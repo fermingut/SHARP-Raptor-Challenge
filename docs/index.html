@@ -135,20 +135,17 @@
 
       <div class="family-grid">
         <button type="button" class="family-card family-classical" aria-expanded="false" aria-controls="methods-classical">
-          <span class="family-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 36 L20 10 L40 18 L30 40 Z M20 10 L30 40 M8 36 L30 40 M20 10 L24 26 L8 36 M24 26 L40 18 M24 26 L30 40"/><circle cx="8" cy="36" r="2.6"/><circle cx="20" cy="10" r="2.6"/><circle cx="40" cy="18" r="2.6"/><circle cx="30" cy="40" r="2.6"/><circle class="fill" cx="24" cy="26" r="3.2"/></svg></span>
-          <span class="family-title">Classical baselines</span>
+          <span class="family-head"><span class="family-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="soft" d="M8 36 L20 10 L40 18 L30 40 Z M8 36 L30 40 M20 10 L24 26 L8 36 M24 26 L40 18 M24 26 L30 40"/><g class="mid"><circle cx="8" cy="36" r="2.6"/><circle cx="20" cy="10" r="2.6"/><circle cx="40" cy="18" r="2.6"/><circle cx="30" cy="40" r="2.6"/></g><circle class="fill" cx="24" cy="26" r="3.6"/></svg></span><span class="family-title">Classical baselines</span></span>
           <span class="family-desc">Interpolation in the plane of flight conditions: the whole C<sub>p</sub> distribution of a new condition is built from the distributions of the training conditions, with no iterative training.</span>
           <span class="family-more"><span class="family-count">5 methods</span><span class="family-chevron" aria-hidden="true"></span></span>
         </button>
         <button type="button" class="family-card family-pointwise" aria-expanded="false" aria-controls="methods-pointwise">
-          <span class="family-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 26 C10 17 26 15 44 24 C26 30 12 31 4 26 Z"/><circle class="fill" cx="25" cy="18.6" r="2.8"/><circle cx="25" cy="18.6" r="7.5"/><path d="M25 6 V11 M25 26 V31 M12.5 18.6 H17.5 M32.5 18.6 H37.5"/></svg></span>
-          <span class="family-title">Pointwise models</span>
+          <span class="family-head"><span class="family-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(0 8)"><path class="body" d="M4 26 C10 17 26 15 44 24 C26 30 12 31 4 26 Z"/><circle class="ring" cx="22.5" cy="18.2" r="5"/><circle class="fill" cx="22.5" cy="18.2" r="2.6"/></g><path d="M22.5 20.8 V7 M19 10.5 L22.5 7 L26 10.5"/></svg></span><span class="family-title">Pointwise models</span></span>
           <span class="family-desc">Neural networks that predict the pressure coefficient at a single surface point from its coordinates and the flight condition, (<em>x</em>, <em>z</em>, M, &alpha;) &rarr; C<sub>p</sub>; the distribution is obtained by querying every point.</span>
           <span class="family-more"><span class="family-count">3 methods</span><span class="family-chevron" aria-hidden="true"></span></span>
         </button>
         <button type="button" class="family-card family-global" aria-expanded="false" aria-controls="methods-global">
-          <span class="family-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 26 C10 17 26 15 44 24 C26 30 12 31 4 26 Z"/><g class="fill"><circle cx="4" cy="26" r="2.2"/><circle cx="12" cy="19.6" r="2.2"/><circle cx="21" cy="17.4" r="2.2"/><circle cx="30" cy="18.6" r="2.2"/><circle cx="38" cy="21.4" r="2.2"/><circle cx="44" cy="24" r="2.2"/><circle cx="34" cy="26.6" r="2.2"/><circle cx="24" cy="28.6" r="2.2"/><circle cx="13" cy="28.8" r="2.2"/></g><path d="M8 40 C14 40 16 34 22 36 C28 38 32 42 40 40"/></svg></span>
-          <span class="family-title">Global models</span>
+          <span class="family-head"><span class="family-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="body" d="M4 26 C10 17 26 15 44 24 C26 30 12 31 4 26 Z"/><g class="fill"><circle cx="4" cy="26" r="2.3"/><circle cx="7.3" cy="22.4" r="2.3"/><circle cx="12.9" cy="19.5" r="2.3"/><circle cx="20.3" cy="18.2" r="2.3"/><circle cx="29.5" cy="18.9" r="2.3"/><circle cx="37.6" cy="21.2" r="2.3"/><circle cx="44" cy="24" r="2.3"/><circle cx="33.7" cy="27" r="2.3"/><circle cx="22.3" cy="29" r="2.3"/><circle cx="12.8" cy="28.9" r="2.3"/></g></svg></span><span class="family-title">Global models</span></span>
           <span class="family-desc">Neural networks that predict the complete C<sub>p</sub> distribution of a flight condition at once, exploiting the relation between neighbouring points of the surface.</span>
           <span class="family-more"><span class="family-count">2 methods</span><span class="family-chevron" aria-hidden="true"></span></span>
         </button>

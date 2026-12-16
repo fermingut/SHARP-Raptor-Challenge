@@ -423,9 +423,12 @@ tr:last-child td {
   box-shadow: 0 0 0 1px var(--family-colour), 0 6px 18px rgba(0,0,0,0.08);
 }
 
+.family-head { display: flex; align-items: center; gap: 14px; }
+
 .family-icon {
-  width: 60px;
-  height: 60px;
+  flex: none;
+  width: 50px;
+  height: 50px;
   display: grid;
   place-items: center;
   border-radius: 12px;
@@ -433,8 +436,13 @@ tr:last-child td {
   background: color-mix(in srgb, var(--family-colour) 12%, transparent);
 }
 
-.family-icon svg { width: 46px; height: 46px; fill: none; stroke: currentColor; stroke-width: 1.8;
+.family-icon svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.8;
                    stroke-linecap: round; stroke-linejoin: round; }
+/* three tones of the family colour: soft lines, mid nodes, full highlights */
+.family-icon svg .soft { stroke: color-mix(in srgb, currentColor 40%, #fff); }
+.family-icon svg .body { fill: color-mix(in srgb, currentColor 16%, transparent); stroke: color-mix(in srgb, currentColor 50%, #fff); }
+.family-icon svg .ring { stroke: color-mix(in srgb, currentColor 55%, #fff); }
+.family-icon svg .mid, .family-icon svg .mid circle { fill: color-mix(in srgb, currentColor 60%, #fff); stroke: none; }
 .family-icon svg .fill, .family-icon svg .fill circle { fill: currentColor; stroke: none; }
 
 .family-title { font-size: 1.15rem; font-weight: 700; }
