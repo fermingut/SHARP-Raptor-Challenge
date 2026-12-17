@@ -14,7 +14,7 @@ the piecewise-linear interpolation of the cell values makes them look noisy);
 the inside of the airfoil is transparent and the image fades out towards its borders.
 Output: field.json with, per case, a WebP image (base64) and its extent in airfoil coordinates.
 
-Needs numpy, scipy, matplotlib and Pillow.   Usage: python3 build_field.py --cases 158 164 0
+Needs numpy, scipy, matplotlib and Pillow.   Usage: python3 build_field.py --cases 158 164 0 [--width 2400 --quality 90]
 """
 import argparse, base64, io, json
 import numpy as np
@@ -36,7 +36,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cases', type=int, nargs='+', required=True, help='column of each case in the field file')
     ap.add_argument('--airfoil', default='airfoil.json')
-    ap.add_argument('--width', type=int, default=1000)
+    ap.add_argument('--width', type=int, default=2400, help='image width in pixels')
+    ap.add_argument('--quality', type=int, default=90, help='WebP quality')
     ap.add_argument('--out', default='field.json')
     args = ap.parse_args()
 
@@ -91,7 +92,7 @@ def main():
         buf = io.BytesIO(); fig.savefig(buf, format='png', dpi=100); plt.close(fig)
         rgb = np.array(Image.open(buf).convert('RGB').resize((W, H)))
         rgba = np.dstack([rgb, (255 * alpha).astype(np.uint8)])
-        wb = io.BytesIO(); Image.fromarray(rgba, 'RGBA').save(wb, 'WEBP', quality=82, method=6)
+        wb = io.BytesIO(); Image.fromarray(rgba, 'RGBA').save(wb, 'WEBP', quality=args.quality, method=6)
         stops = ', '.join(f'{matplotlib.colors.to_hex(CMAP(norm(v)))} {100 * (v - lo) / (hi - lo):.1f}%'
                           for v in np.linspace(lo, hi, 11))
         out.append({'image': 'data:image/webp;base64,' + base64.b64encode(wb.getvalue()).decode(),
