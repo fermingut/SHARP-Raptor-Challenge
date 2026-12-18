@@ -304,6 +304,51 @@
           </article>
         </div>
       </div>
+
+      <h3 id="mlp-demo-title">Try the MLP in your browser</h3>
+      <p>
+        Choose a flight condition within the range of the database, with the sliders or on the map of the training conditions, and the MLP baseline predicts the pressure coefficient at the 8,181 surface points <strong>in real time</strong>, running entirely in your browser. Nothing is precomputed: every change of the condition is a complete evaluation of the network, which takes a few tens of milliseconds on a typical laptop, while a CFD solution of the database takes about 150 core-hours.
+      </p>
+      <div class="mlp-demo" id="mlp-demo" data-src="src/model/data.js?v=cb4c5a1f" role="group" aria-labelledby="mlp-demo-title">
+        <div class="demo-controls">
+          <div class="demo-control">
+            <label for="mlp-mach">Mach number M<sub>&infin;</sub></label>
+            <span class="demo-value"><input type="number" id="mlp-mach-value" min="0.3" max="1.5" step="0.01" value="0.85" aria-label="Mach number"></span>
+            <input type="range" id="mlp-mach" min="0.3" max="1.5" step="0.01" value="0.85">
+          </div>
+          <div class="demo-control">
+            <label for="mlp-aoa">Angle of attack &alpha;</label>
+            <span class="demo-value"><input type="number" id="mlp-aoa-value" min="0" max="5" step="0.05" value="2.00" aria-label="Angle of attack in degrees">&deg;</span>
+            <input type="range" id="mlp-aoa" min="0" max="5" step="0.05" value="2">
+          </div>
+        </div>
+        <div class="demo-main">
+          <div class="demo-plot">
+            <canvas role="img" aria-label="Pressure coefficient predicted by the MLP on the upper and lower surfaces of the airfoil"></canvas>
+            <div class="demo-tip" hidden></div>
+            <p class="demo-status" hidden></p>
+          </div>
+          <div class="demo-side">
+            <svg class="demo-map" viewBox="0 0 260 206" role="img" aria-label="Map of the flight conditions (Mach number from 0.3 to 1.5, angle of attack from 0 to 5 degrees) with the training conditions and the selected one; click or drag on it to choose a condition"></svg>
+            <dl class="demo-stats">
+              <div class="demo-stat-wide"><dt>Flow regime</dt><dd><span id="mlp-regime" class="regime-tag">&ndash;</span></dd></div>
+              <div title="Lift coefficient"><dt>Lift C<sub>l</sub></dt><dd id="mlp-cl">&ndash;</dd></div>
+              <div title="Pressure drag coefficient"><dt>Drag C<sub>d</sub></dt><dd id="mlp-cd">&ndash;</dd></div>
+              <div title="Pitching moment coefficient about the quarter chord"><dt>Moment C<sub>m</sub></dt><dd id="mlp-cm">&ndash;</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="demo-foot">
+          <span class="demo-legend"><i class="leg-upper"></i>upper surface</span>
+          <span class="demo-legend"><i class="leg-lower"></i>lower surface</span>
+          <span class="demo-legend"><i class="leg-train"></i>training condition</span>
+          <span class="demo-perf"></span>
+        </div>
+        <p class="demo-nojs">The interactive demo needs JavaScript.</p>
+      </div>
+      <p class="demo-caption">
+        The network is the MLP baseline of the paper (12 hidden layers of 256 neurons with ELU activations, <span data-mlp="params">725,249</span> parameters), one of its five seeds (seed <span data-mlp="seed">3</span>, the median, with a test RMSE of <span data-mlp="rmse">3.75&times;10<sup>&minus;3</sup></span>), retrained after the selection of its hyperparameters on the <span data-mlp="conditions">224</span> training and validation conditions. Your browser evaluates it with WebGL at the 8,181 points for every condition you choose (the time of the last prediction is shown below the plot); nothing is sent to a server. The vertical axis is reversed and the overshoots at the sharp leading edge lie outside it; C<sub>p</sub>* is the critical value, below which the flow is locally supersonic. The lift, drag and pitching moment (about the quarter chord) coefficients are the contribution of the pressure, integrated from the predicted C<sub>p</sub>, and the flow regime follows the criterion of the Data split figure.
+      </p>
     </section>
 
     <section id="results" class="section section-alt">
@@ -412,15 +457,6 @@
       </p>
       <div class="funding-logo">
         <img src="src/images/funding/miciu_cdti_aei.jpg" alt="Gobierno de España, Ministerio de Ciencia, Innovación y Universidades, CDTI and Agencia Estatal de Investigación">
-      </div>
-
-      <p>
-        The authors also acknowledge funding from the European Union (project HERFUSE) under GA No 101140567. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or Clean Aviation Joint Undertaking. Neither the European Union nor Clean Aviation JU can be held responsible for them. L. Lacasa acknowledges partial support from project CSxAI (PID2024-157526NB-I00) funded by MICIU/AEI/10.13039/501100011033/FEDER, UE, project María de Maeztu (CEX2021-001164-M) funded by MICIU/AEI/10.13039/501100011033, and from the European Commission Chips Joint Undertaking project No. 101194363 (NEHIL).
-      </p>
-      <div class="partner-grid funding-row">
-        <a href="https://commission.europa.eu/index_en" target="_blank" rel="noopener" style="--ar: 2.773"><img src="src/images/funding/european_commission.png" alt="European Commission"></a>
-        <a href="https://www.aei.gob.es/" target="_blank" rel="noopener" style="--ar: 3.443"><img src="src/images/funding/miciu_aei.svg" alt="MICIU and AEI"></a>
-        <a href="https://erc.europa.eu/homepage" target="_blank" rel="noopener" style="--ar: 2"><img src="src/images/funding/erc.png" alt="European Research Council"></a>
       </div>
     </section>
 
@@ -630,6 +666,7 @@
     });
   </script>
 
+  <script src="src/model/demo.js?v=4839236c"></script>
   <script src="src/f22/viewer.js?v=091c0318"></script>
   <script type="importmap">
     { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }

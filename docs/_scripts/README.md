@@ -11,6 +11,7 @@ name starts with `_`, so these files stay out of the website.
 | `update_leaderboard.py` | Downloads the Kaggle leaderboard for the Results section (daily GitHub Action) |
 | `database_figures.py` | Figures of the Database section |
 | `f22/` | Data of the 3D animation of the Database section |
+| `model/export_mlp.py` | Network of the interactive demo of the Methods section |
 
 ## Paper metadata
 
@@ -80,3 +81,21 @@ python3 docs/_scripts/database_figures.py <paper fig dir> <kaggle data dir>
 ```
 
 `docs/src/images/database/split.webp` is the split figure of the paper (`fig/dataset_split.png`), resized.
+
+## Interactive demo of the Methods section
+
+"Try the MLP in your browser" (`docs/src/model/demo.js`) predicts the C<sub>p</sub> of the flight condition chosen with
+two sliders (Mach number 0.3–1.5, angle of attack 0°–5°) or on a map of the training conditions, with the MLP baseline
+of the paper running in the browser: WebGL2 (one render pass per layer, float32), or JavaScript on the CPU if WebGL2 is
+not available. Its data, `docs/src/model/data.js` (weights of one seed in float16, scalers, surface points and the
+(Mach, α) of the training and validation conditions, about 2 MB), are exported from the results of the HPC runs (the
+folder of the model, with `models/`, `validation/` and `airfoil.npy`) with numpy and torch:
+
+```bash
+python3 docs/_scripts/model/export_mlp.py <path>/models/mlp_vanilla_hpo --seed 3   # data.js (and the ?v= of index.html)
+python3 docs/_scripts/model/export_mlp.py --versions-only                          # after editing demo.js
+```
+
+Seed 3 is the median of the five seeds in test RMSE. The caption of the demo takes the seed, the number of parameters,
+the test RMSE of the seed and the number of training conditions from `data.js`. Only training and validation conditions
+go into the demo: never test data. Add `?mlpcpu` to the URL of the page to force the CPU.
