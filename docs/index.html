@@ -307,7 +307,7 @@
 
       <h3 id="mlp-demo-title">Try the MLP in your browser</h3>
       <p>
-        Choose a flight condition within the range of the database, with the sliders or on the map of the training conditions: the MLP baseline predicts the pressure coefficient at the 8,181 surface points, running entirely in your browser. A CFD solution of the database takes about 150 core-hours.
+        Choose a flight condition within the range of the database, with the sliders or on the map of the training conditions, and the MLP baseline predicts the pressure coefficient at the 8,181 surface points <strong>in real time</strong>, running entirely in your browser. Nothing is precomputed: every change of the condition is a complete evaluation of the network, which takes a few tens of milliseconds on a typical laptop, while a CFD solution of the database takes about 150 core-hours.
       </p>
       <div class="mlp-demo" id="mlp-demo" data-src="src/model/data.js?v=cb4c5a1f" role="group" aria-labelledby="mlp-demo-title">
         <div class="demo-controls">
@@ -347,7 +347,7 @@
         <p class="demo-nojs">The interactive demo needs JavaScript.</p>
       </div>
       <p class="demo-caption">
-        The network is the MLP baseline of the paper (12 hidden layers of 256 neurons with ELU activations, <span data-mlp="params">725,249</span> parameters), one of its five seeds (seed <span data-mlp="seed">3</span>, the median, with a test RMSE of <span data-mlp="rmse">3.75&times;10<sup>&minus;3</sup></span>), retrained after the selection of its hyperparameters on the <span data-mlp="conditions">224</span> training and validation conditions. Your browser evaluates it with WebGL at the 8,181 points; nothing is sent to a server. The vertical axis is reversed and the overshoots at the sharp leading edge lie outside it; C<sub>p</sub>* is the critical value, below which the flow is locally supersonic. The lift, drag and pitching moment (about the quarter chord) coefficients are the contribution of the pressure, integrated from the predicted C<sub>p</sub>, and the flow regime follows the criterion of the Data split figure.
+        The network is the MLP baseline of the paper (12 hidden layers of 256 neurons with ELU activations, <span data-mlp="params">725,249</span> parameters), one of its five seeds (seed <span data-mlp="seed">3</span>, the median, with a test RMSE of <span data-mlp="rmse">3.75&times;10<sup>&minus;3</sup></span>), retrained after the selection of its hyperparameters on the <span data-mlp="conditions">224</span> training and validation conditions. Your browser evaluates it with WebGL at the 8,181 points for every condition you choose (the time of the last prediction is shown below the plot); nothing is sent to a server. The vertical axis is reversed and the overshoots at the sharp leading edge lie outside it; C<sub>p</sub>* is the critical value, below which the flow is locally supersonic. The lift, drag and pitching moment (about the quarter chord) coefficients are the contribution of the pressure, integrated from the predicted C<sub>p</sub>, and the flow regime follows the criterion of the Data split figure.
       </p>
     </section>
 
