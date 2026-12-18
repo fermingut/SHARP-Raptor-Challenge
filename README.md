@@ -80,14 +80,6 @@ Grant PLEC2023-010251 funded by MICIU/AEI/10.13039/501100011033. The TIFON proje
 <p align="center">
   <img src="docs/src/images/funding/miciu_cdti_aei.jpg" alt="Gobierno de España, Ministerio de Ciencia, Innovación y Universidades, CDTI and Agencia Estatal de Investigación" width="560">
 </p>
-
-The authors also acknowledge funding from the European Union (project HERFUSE) under GA No 101140567. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or Clean Aviation Joint Undertaking. Neither the European Union nor Clean Aviation JU can be held responsible for them. L. Lacasa acknowledges partial support from project CSxAI (PID2024-157526NB-I00) funded by MICIU/AEI/10.13039/501100011033/FEDER, UE, project María de Maeztu (CEX2021-001164-M) funded by MICIU/AEI/10.13039/501100011033, and from the European Commission Chips Joint Undertaking project No. 101194363 (NEHIL).
-
-<p align="center">
-  <a href="https://commission.europa.eu/index_en"><img src="docs/src/images/funding/european_commission.png" alt="European Commission" height="48"></a>
-  <a href="https://www.aei.gob.es/"><img src="docs/src/images/funding/miciu_aei.svg" alt="MICIU and AEI" height="48"></a>
-  <a href="https://erc.europa.eu/homepage"><img src="docs/src/images/funding/erc.png" alt="European Research Council" height="48"></a>
-</p>
 <!-- END site:acknowledgements -->
 
 ## License
